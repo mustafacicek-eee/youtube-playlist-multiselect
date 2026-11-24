@@ -81,6 +81,10 @@
   const selectedItems = () => S.items.filter((it) => S.selected.has(keyOf(it)));
   const isMix = (id) => /^RD/.test(id || '');
   const canEdit = () => api.isLoggedIn() && !isMix(S.playlistId);
+  // Beğenilen videolar (LL): yalnızca kaldırma (= beğeniyi geri alma) desteklenir; sıralama, ekleme/yapıştırma
+  // ve silinmiş video temizliği kapalı.
+  const isLiked = (id) => id === 'LL';
+  const canReorder = () => canEdit() && !isLiked(S.playlistId);
 
   // ---------- Pano (localStorage; yalnızca bu tarayıcıda, youtube.com kökeninde) ----------
   const CLIP_KEY = 'msx.clipboard.v1';
@@ -142,6 +146,28 @@
   const elReloadBtn = h('button', { class: 'icon', title: t('reload'), onclick: () => load() }, '↻');
   const elCloseBtn = h('button', { class: 'icon', title: t('close'), onclick: () => closePanel() }, '✕');
 
+  // ---------- Değerlendirme bağlantısı (Firefox → AMO, diğerleri → Chrome Web Store) ----------
+  // Sayaç youtube.com localStorage'ında tutulur; RATE_AFTER başarılı işlemden sonra istek bir kez gösterilir, bir daha gösterilmez.
+  const IS_FIREFOX = /\bFirefox\//.test(navigator.userAgent);
+  const RATE_URL = IS_FIREFOX
+    ? 'https://addons.mozilla.org/firefox/addon/playlist-multiselect-youtube/'
+    : 'https://chromewebstore.google.com/detail/playlist-multiselect-for/agfihjpibpbhipecedomcfcebeieonad';
+  const RATE_KEY = 'msx.rate.v1';
+  const RATE_AFTER = 5;
+  const openRate = () => { window.open(RATE_URL, '_blank', 'noopener,noreferrer'); };
+  function rateDue() {
+    if (!RATE_URL) return false;
+    try {
+      const st = JSON.parse(localStorage.getItem(RATE_KEY) || '{}') || {};
+      if (st.asked) return false;
+      st.n = (st.n | 0) + 1;
+      if (st.n >= RATE_AFTER) st.asked = 1;
+      localStorage.setItem(RATE_KEY, JSON.stringify(st));
+      return !!st.asked;
+    } catch (_) { return false; }
+  }
+  const elRate = RATE_URL ? h('a', { href: RATE_URL, target: '_blank', rel: 'noopener noreferrer', title: IS_FIREFOX ? 'Firefox Add-ons' : 'Chrome Web Store', text: t('rate') }) : null;
+
   // İsteğe bağlı destek bağlantısı (GitHub Sponsors); diğer künye bağlantılarıyla aynı görünümde.
   const elSupport = h('a', { href: 'https://github.com/sponsors/mustafacicek-eee', target: '_blank', rel: 'noopener noreferrer', title: 'GitHub Sponsors', text: t('support') });
   const panel = h('div', { class: 'panel', hidden: true, tabIndex: -1, role: 'dialog', 'aria-label': 'Playlist Multiselect' },
@@ -164,7 +190,9 @@
         ' · ',
         h('a', { href: 'https://github.com/mustafacicek-eee/youtube-playlist-multiselect', target: '_blank', rel: 'noopener noreferrer', text: 'GitHub' }),
         ' · ',
-        elSupport)),
+        elSupport,
+        RATE_URL && ' · ',
+        elRate)),
     elToast);
 
   shadow.appendChild(launcher);
@@ -199,6 +227,7 @@
     for (const k of Object.keys(B)) B[k].textContent = t(k);
     elKeys.textContent = t('keys');
     elSupport.textContent = t('support');
+    if (elRate) elRate.textContent = t('rate');
     elReloadBtn.title = t('reload');
     elCloseBtn.title = t('close');
     elToastClose.title = t('close');
@@ -418,15 +447,15 @@
     const logged = api.isLoggedIn();
     B.copyTo.disabled = busy || !has || !logged;
     B.moveTo.disabled = busy || !has || !edit;
-    B.toTop.disabled = busy || !has || !edit;
-    B.toBottom.disabled = busy || !has || !edit;
+    B.toTop.disabled = busy || !has || !canReorder();
+    B.toBottom.disabled = busy || !has || !canReorder();
     B.remove.disabled = busy || !has || !edit;
     B.clipCopy.disabled = busy || !has;
     B.clipCut.disabled = busy || !has || !edit;
     const c = clip.get();
-    B.paste.disabled = busy || !c || !logged || isMix(S.playlistId);
-    elSort.disabled = busy || !edit || S.items.length < 2;
-    B.findDead.disabled = busy || !S.playlistId || isMix(S.playlistId);
+    B.paste.disabled = busy || !c || !logged || isMix(S.playlistId) || isLiked(S.playlistId);
+    elSort.disabled = busy || !canReorder() || S.items.length < 2;
+    B.findDead.disabled = busy || !S.playlistId || isMix(S.playlistId) || isLiked(S.playlistId);
     elChannel.disabled = busy || !S.visible.length;
     elDuration.disabled = busy || !S.visible.length;
     elClipInfo.textContent = c ? t('clipInfo', c.items.length, c.mode === 'cut' ? t('modeCut') : t('modeCopy'), c.sourceTitle || c.sourceId) : t('clipEmpty');
@@ -674,6 +703,11 @@
     toastTimer = setTimeout(hideToast, isErr ? 15000 : (actions && actions.length ? 12000 : 5000));
   }
   function hideToast() { elToast.hidden = true; clearTimeout(toastTimer); }
+  /** Başarılı toplu işlem bildirimi; sırası geldiyse bir kerelik değerlendirme isteğini ekler. */
+  function doneToast(msg, actions) {
+    if (rateDue()) toast(msg + ' ' + t('rateAsk'), (actions || []).concat([{ label: t('rate'), fn: openRate }]));
+    else toast(msg, actions);
+  }
 
   async function runTask(fn) {
     if (S.busy) return;
@@ -792,7 +826,7 @@
     const openBtn = { label: t('openList'), fn: () => { location.href = '/playlist?list=' + encodeURIComponent(res.targetId); } };
     const msg = isMove ? t('doneMove', items.length) + (res.skipped ? ' ' + t('doneAddSkip', res.added, res.skipped) : '')
       : (res.skipped ? t('doneAddSkip', res.added, res.skipped) : t('doneAdd', res.added));
-    toast(msg, [openBtn]);
+    doneToast(msg, [openBtn]);
   }
 
   async function doRemove() {
@@ -809,6 +843,7 @@
       await reloadAfterChange();
     });
     if (!ok) return;
+    if (isLiked(pid)) { toast(t('doneRemove', items.length)); return; } // LL'de "Geri ekle" = toplu beğeni; sunulmaz
     const vids = items.map((x) => x.videoId);
     toast(t('doneRemove', items.length) + ' ' + t('undoNote'), [{ label: t('undo'), fn: () => runTask(async () => {
       await api.addVideos(pid, vids, (d, n) => progress(t('adding', d, n), d, n));
@@ -843,24 +878,24 @@
   }
 
   async function doMoveSelection(where) {
-    if (!S.selected.size || S.busy || !canEdit()) return;
+    if (!S.selected.size || S.busy || !canReorder()) return;
     const desired = core.orderWithSelectionAt(S.items.map(keyOf), S.selected, where);
     const plan = core.planReorder(S.items.map(keyOf), desired);
     if (!plan.moves.length) { toast(t('nothingToDo')); return; }
     let n = null;
     await runTask(async () => { n = await applyOrder(desired); });
-    if (n != null) toast(t('doneOrder', n));
+    if (n != null) doneToast(t('doneOrder', n));
   }
 
   async function doSort(mode, label) {
-    if (S.busy || !canEdit() || S.items.length < 2) return;
+    if (S.busy || !canReorder() || S.items.length < 2) return;
     const desired = core.sortItems(S.items, mode).map(keyOf);
     const plan = core.planReorder(S.items.map(keyOf), desired);
     if (!plan.moves.length) { toast(t('nothingToDo')); return; }
     if (!(await confirmBox(t('confirmSort', label, plan.moves.length), false))) return;
     let n = null;
     await runTask(async () => { n = await applyOrder(desired); });
-    if (n != null) toast(t('doneOrder', n));
+    if (n != null) doneToast(t('doneOrder', n));
   }
 
   function doClip(mode) {
@@ -876,7 +911,7 @@
 
   async function doPaste() {
     const c = clip.get();
-    if (!c || S.busy || !api.isLoggedIn() || isMix(S.playlistId)) return;
+    if (!c || S.busy || !api.isLoggedIn() || isMix(S.playlistId) || isLiked(S.playlistId)) return;
     if (c.mode === 'cut' && c.sourceId === S.playlistId) { toast(t('pasteSame')); return; }
     const here = new Set(S.items.map((x) => x.videoId));
     const unique = Array.from(new Set(c.items.map((x) => x.videoId)));
@@ -892,7 +927,7 @@
       progress(t('verifying'), 0, 0);
       await reloadAfterChange();
     });
-    if (done) toast(toAdd.length === unique.length ? t('pasted', toAdd.length) : t('pastedSkip', toAdd.length, unique.length - toAdd.length));
+    if (done) doneToast(toAdd.length === unique.length ? t('pasted', toAdd.length) : t('pastedSkip', toAdd.length, unique.length - toAdd.length));
   }
 
   // ---------- Silinmiş / özel videolar ----------
@@ -936,7 +971,7 @@
   }
 
   async function doFindDead() {
-    if (S.busy || !S.playlistId) return;
+    if (S.busy || !S.playlistId || isLiked(S.playlistId)) return;
     const pid = S.playlistId;
     const scanProgress = (phase, a, b) => phase === 'scan' ? progress(t('scanHidden', a), 0, 0) : progress(t('checkingDead', a, b), a, b);
     let res = null;
@@ -957,7 +992,7 @@
       S.changed = true;
       await load();
     });
-    if (out) toast(out.left ? t('deadPartial', out.removed, out.left) : t('deadDone', out.removed), null, !!out.left);
+    if (out) { if (out.left) toast(t('deadPartial', out.removed, out.left), null, true); else doneToast(t('deadDone', out.removed)); }
   }
 
   // ---------- SPA gezinme takibi ----------

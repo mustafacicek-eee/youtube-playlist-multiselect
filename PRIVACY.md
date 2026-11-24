@@ -1,6 +1,6 @@
 # Privacy Policy — Playlist Multiselect for YouTube™
 
-**Effective date:** 2026-10-07 · **Developer:** Mustafa Çiçek ([GitHub](https://github.com/mustafacicek-eee))
+**Effective date:** 2026-11-25 · **Developer:** Mustafa Çiçek ([GitHub](https://github.com/mustafacicek-eee))
 
 **English** · [Türkçe](#gizlilik-politikası)
 
@@ -19,6 +19,7 @@ Playlist Multiselect for YouTube™ ("the extension") is a Chrome extension that
 | Extension clipboard (video IDs, titles and source playlist of videos you copy or cut) | To paste videos into another playlist, also across tabs | Saved in your browser's `localStorage` for `youtube.com` (key `msx.clipboard.v1`); overwritten by your next copy or cut |
 | Language choice (one of the 29 interface languages) | To remember the interface language | Saved in your browser's `localStorage` for `youtube.com` (key `msx.lang.v1`) |
 | Search mode (plain text or RegEx) | To remember whether RegEx search is switched on | Saved in your browser's `localStorage` for `youtube.com` (key `msx.regex.v1`) |
+| Rating prompt counter (number of completed actions, and whether the one-time rating request was shown) | To show the "Rate" request only once, after a few successful actions | Saved in your browser's `localStorage` for `youtube.com` (key `msx.rate.v1`) |
 
 Video thumbnails are loaded from YouTube's image server (`i.ytimg.com`), as on YouTube itself. To check whether a hidden video is deleted or private, the extension calls YouTube's public oEmbed endpoint on `youtube.com`.
 
@@ -40,7 +41,7 @@ This extension is not affiliated with, endorsed by or sponsored by YouTube or Go
 
 ## Gizlilik politikası
 
-**Yürürlük tarihi:** 2026-10-07 · **Geliştirici:** Mustafa Çiçek
+**Yürürlük tarihi:** 2026-11-25 · **Geliştirici:** Mustafa Çiçek
 
 YouTube™ için Playlist Çoklu Seçim ("eklenti"), YouTube oynatma listelerinde birden fazla videoyu seçip kopyalamanı, taşımanı, kaldırmanı ya da sıralamanı sağlayan bir Chrome eklentisidir. Kısaca: **geliştiriciye hiçbir veri gelmez.**
 
@@ -55,6 +56,7 @@ YouTube™ için Playlist Çoklu Seçim ("eklenti"), YouTube oynatma listelerind
 - **Eklenti panosu** (kopyaladığın/kestiğin videoların kimlik, başlık ve kaynak liste bilgisi): başka listeye yapıştırmak için. Tarayıcının `youtube.com` localStorage'ında (`msx.clipboard.v1`) tutulur, bir sonraki kopyalama/kesme ile üzerine yazılır.
 - **Dil seçimin** (29 arayüz dilinden biri): `youtube.com` localStorage'ında (`msx.lang.v1`) tutulur.
 - **Arama modu** (düz metin ya da RegEx): RegEx aramasının açık olup olmadığını hatırlamak için. `youtube.com` localStorage'ında (`msx.regex.v1`) tutulur.
+- **Değerlendirme isteği sayacı** (tamamlanan işlem sayısı ve tek seferlik değerlendirme isteğinin gösterilip gösterilmediği): "Değerlendir" isteğini birkaç başarılı işlemden sonra yalnızca bir kez göstermek için. `youtube.com` localStorage'ında (`msx.rate.v1`) tutulur.
 
 Video küçük resimleri YouTube'un kendi görsel sunucusundan (`i.ytimg.com`) yüklenir. Gizli bir videonun silinmiş mi özel mi olduğunu anlamak için `youtube.com` üzerindeki herkese açık oEmbed servisi kullanılır.
 

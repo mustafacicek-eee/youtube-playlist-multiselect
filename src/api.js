@@ -150,8 +150,31 @@
     return ensureSucceeded(resp, 'Liste düzenleme');
   };
 
+  /*
+   * Beğenilen videolar (LL) gerçek bir oynatma listesi değil: browse/edit_playlist bu listede
+   * "Request contains an invalid argument" (HTTP 400) ile reddediliyor (kullanıcı bildirimi + kendi testi, 2026-11-24).
+   * Kaldırma, YouTube'un kendi beğen düğmesi gibi like/removelike ile yapılır (kullanıcının kendi beğenisini geri alır).
+   * Bilinçli olarak YALNIZCA beğeni kaldırılır: eklenti hiçbir zaman toplu beğeni (like/like) yapmaz
+   * (YouTube sahte etkileşim politikası). Bu yüzden LL'ye ekleme/yapıştırma ve "Geri ekle" kapalıdır (ui.js).
+   * Silinmiş/özel video temizliği de LL'de kapalıdır: silinmiş videoda like/removelike'ın çalıştığı doğrulanmadı.
+   * [KAYNAKTAN] YouTube.js LikeEndpoint: like/removelike; istek gövdesi { target: { videoId } }.
+   * Bu uç noktanın yanıtında edit_playlist'teki gibi bir "status" alanı yok; HTTP hatası api.post'ta yakalanır.
+   */
+  const LIKED = 'LL';
+  async function unlikeAll(videoIds, onProgress) {
+    const ids = Array.from(new Set(videoIds));
+    let done = 0;
+    for (const videoId of ids) {
+      await api.post('like/removelike', { target: { videoId } });
+      done++;
+      if (onProgress) onProgress(done, ids.length);
+      await sleep(150);
+    }
+  }
+
   /** Toplu ekleme. onProgress(yapılan, toplam) */
   api.addVideos = async function (playlistId, videoIds, onProgress, batch = 50) {
+    if (playlistId === LIKED) throw new ApiError('Beğenilen videolara toplu ekleme desteklenmiyor.', null, 'LikedAdd');
     let done = 0;
     for (const part of core.chunk(videoIds, batch)) {
       await api.editPlaylist(playlistId, part.map((id) => ({ action: 'ACTION_ADD_VIDEO', addedVideoId: id })));
@@ -163,6 +186,7 @@
 
   /** Toplu kaldırma. items: [{setVideoId, videoId}] */
   api.removeItems = async function (playlistId, items, onProgress, batch = 50) {
+    if (playlistId === LIKED) return unlikeAll(items.map((it) => it.videoId), onProgress);
     let done = 0;
     for (const part of core.chunk(items, batch)) {
       await api.editPlaylist(playlistId, part.map((it) => it.setVideoId
@@ -298,6 +322,8 @@
    * yoksa ACTION_REMOVE_VIDEO_BY_VIDEO_ID (YouTube yanıtlarında görülen biçim). Yalnızca ölü video kimlikleri gönderilir.
    */
   api.removeDead = async function (playlistId, dead, onProgress) {
+    // LL'de silinmiş/özel videonun beğenisini kaldırmanın çalıştığı doğrulanmadı; arayüzde kapalı (ui.js).
+    if (playlistId === LIKED) throw new ApiError('Beğenilen videolarda desteklenmiyor.', null, 'LikedDead');
     const deadIds = new Set(dead.map((d) => d.videoId));
     const seen = new Set();
     const actions = [];

@@ -39,6 +39,7 @@ Developers can also clone the repository and load it the same way: `git clone ht
 - **Remove** (with confirmation) and **Re-add** (re-added videos go to the end)
 - Clipboard: `⌘/Ctrl+C` copy, `⌘/Ctrl+X` cut, switch playlists, `⌘/Ctrl+V` paste (works across tabs)
 - Context menu, light/dark theme
+- Panel footer: an optional **Support me** link (GitHub Sponsors) and a **Rate** link to the store page. After 5 successful bulk actions a rating request is shown once, and never again.
 - Interface in 29 languages: Catalan, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Latvian, Lithuanian, Norwegian, Polish, Portuguese (Brazil and Portugal), Russian, Slovak, Slovenian, Spanish (Spain and Latin America), Swedish, Turkish, Ukrainian and Vietnamese. Switch with the language menu in the panel header (your choice is remembered; by default it follows YouTube's language). English and Turkish are written by the developer; the other translations have not been reviewed by native speakers, so corrections are welcome via [issues](https://github.com/mustafacicek-eee/youtube-playlist-multiselect/issues).
 
 ## Privacy and security
@@ -46,7 +47,7 @@ Full privacy policy: [PRIVACY.md](PRIVACY.md)
 
 - The `permissions` field is empty: the extension requests no Chrome permissions and runs only on `https://www.youtube.com/*`.
 - All requests go to the `youtube.com/youtubei/v1/...` endpoints that YouTube's own web client uses, with your existing session. No data is sent to third parties and there is no analytics.
-- Clipboard data and your language choice are stored only in the browser's `youtube.com` localStorage (`msx.clipboard.v1`, `msx.lang.v1`).
+- Clipboard data, your language choice, the search mode and the one-time rating prompt counter are stored only in the browser's `youtube.com` localStorage (`msx.clipboard.v1`, `msx.lang.v1`, `msx.regex.v1`, `msx.rate.v1`).
 
 ## Verification status (2026-09-24)
 **Tested live on a signed-in account, using temporary private test playlists:**
@@ -64,6 +65,8 @@ Full privacy policy: [PRIVACY.md](PRIVACY.md)
 ## Limitations
 - Unavailable videos that YouTube hides do not appear in the main list; use **Find deleted/private videos** to scan them.
 - Auto-generated mixes (`RD…`) cannot be edited, only copied.
+- **Liked videos** is not a regular playlist. There, **Remove**, **Cut** and **Move…** remove your like from the video (the same as clicking YouTube's own like button again). Sorting, To top / To bottom, Paste, Re-add and Find deleted/private videos are turned off in this list.
+- The extension **never likes videos** and never changes any view, like or subscriber counts on your behalf. It only performs the action you clicked, with your own account.
 - After a change, YouTube's own page may still show the old state; use **Refresh page** in the panel.
 
 ## Feedback and support
@@ -110,6 +113,7 @@ Geliştiriciler repoyu klonlayıp aynı şekilde yükleyebilir: `git clone https
 - **Kaldır** (onaylı) ve **Geri ekle** (geri eklenenler liste sonuna gider)
 - Pano: `⌘/Ctrl+C` kopyala, `⌘/Ctrl+X` kes, başka listeye geç, `⌘/Ctrl+V` yapıştır (sekmeler arasında da çalışır)
 - Sağ tık menüsü, açık/koyu tema
+- Panel altı: isteğe bağlı **Destek ol** bağlantısı (GitHub Sponsors) ve mağaza sayfasına giden **Değerlendir** bağlantısı. 5 başarılı toplu işlemden sonra değerlendirme isteği bir kez gösterilir, bir daha gösterilmez.
 - 29 dilde arayüz: Almanca, Çekçe, Danca, Endonezce, Estonca, Felemenkçe, Fince, Fransızca, Hintçe, İngilizce, İspanyolca (İspanya ve Latin Amerika), İsveççe, İtalyanca, Japonca, Katalanca, Korece, Lehçe, Letonca, Litvanca, Norveççe, Portekizce (Brezilya ve Portekiz), Rusça, Slovakça, Slovence, Türkçe, Ukraynaca ve Vietnamca. Panel başlığındaki dil menüsünden değiştirilir (seçim hatırlanır; seçim yapılmamışsa YouTube'un dili kullanılır). Türkçe ve İngilizce geliştirici tarafından yazıldı; diğer çeviriler anadili konuşanlarca gözden geçirilmedi, düzeltmeler için [issue](https://github.com/mustafacicek-eee/youtube-playlist-multiselect/issues) açabilirsin.
 
 ### Gizlilik ve güvenlik
@@ -117,7 +121,7 @@ Gizlilik politikasının tamamı: [PRIVACY.md](PRIVACY.md)
 
 - `permissions` alanı boş: eklenti hiçbir Chrome izni istemez, yalnızca `https://www.youtube.com/*` sayfalarında çalışır.
 - Tüm istekler YouTube'un kendi web istemcisinin kullandığı `youtube.com/youtubei/v1/...` uç noktalarına, senin oturumunla gider. Üçüncü tarafa veri gönderilmez, analitik yoktur.
-- Pano verisi ve dil seçimin yalnızca tarayıcının `youtube.com` localStorage'ında (`msx.clipboard.v1`, `msx.lang.v1`) tutulur.
+- Pano verisi, dil seçimin, arama modu ve tek seferlik değerlendirme isteği sayacı yalnızca tarayıcının `youtube.com` localStorage'ında (`msx.clipboard.v1`, `msx.lang.v1`, `msx.regex.v1`, `msx.rate.v1`) tutulur.
 
 ### Doğrulama durumu (2026-09-24)
 **Oturum açık gerçek hesapta, geçici özel test listelerinde canlı doğrulandı:**
@@ -135,6 +139,8 @@ Gizlilik politikasının tamamı: [PRIVACY.md](PRIVACY.md)
 ### Sınırlamalar
 - YouTube'un gizlediği erişilemeyen videolar ana listede görünmez; **Silinmiş/özel videoları bul** ile ayrıca taranır.
 - Otomatik karışık listeler (`RD…`) düzenlenemez, yalnızca kopyalanabilir.
+- **Beğenilen videolar** normal bir liste değildir. Bu listede **Kaldır**, **Kes** ve **Taşı…** videodaki beğenini geri alır (YouTube'un kendi beğen düğmesine tekrar basmakla aynı). Sıralama, Başa al / Sona al, Yapıştır, Geri ekle ve Silinmiş/özel videoları bul bu listede kapalıdır.
+- Eklenti **hiçbir zaman video beğenmez**; senin adına izlenme, beğeni ya da abone sayılarını değiştirmez. Yalnızca senin tıkladığın işlemi, kendi hesabınla yapar.
 - Değişiklikten sonra YouTube'un kendi sayfası eski hâli gösterebilir; paneldeki **Sayfayı yenile** ile güncelle.
 
 ### Geri bildirim ve destek
