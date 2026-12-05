@@ -2,7 +2,7 @@
 
 **English** · [Türkçe](#türkçe)
 
-A Chrome extension (Manifest V3) that lets you select multiple videos in a YouTube playlist and act on them in bulk: copy, move, remove, sort, and find duplicates or deleted/private videos. The interface is available in 29 languages and follows YouTube's language.
+A Chrome extension (Manifest V3) that lets you select multiple videos in a YouTube playlist and act on them in bulk: copy, move, remove, sort, and find duplicates or deleted/private videos. The interface is available in 31 languages and follows YouTube's language.
 
 **Author:** Mustafa Çiçek · [LinkedIn](https://www.linkedin.com/in/mustafacicek-eee/) · [GitHub](https://github.com/mustafacicek-eee)
 
@@ -20,7 +20,7 @@ A Chrome extension (Manifest V3) that lets you select multiple videos in a YouTu
 1. Download the latest **`youtube-playlist-multiselect-vX.Y.Z.zip`** from the [Releases page](https://github.com/mustafacicek-eee/youtube-playlist-multiselect/releases/latest) and unzip it (double-click on macOS; right-click → *Extract All* on Windows).
 2. In Chrome, open `chrome://extensions` and turn on **Developer mode** (top right).
 3. Click **Load unpacked** and choose the unzipped folder (the one that contains `manifest.json`).
-4. Open a YouTube playlist (`/playlist?list=…`). A **☑ Multiselect** button appears in the bottom left.
+4. Open a YouTube playlist (`/playlist?list=…`). A **☑ Multiselect** button appears in the bottom left. It is shown only on playlist pages, not while watching a video; its **×** hides it until you reload the page.
 
 **Updating:** download the new zip from Releases, replace the old folder with the new one, then click **↻** on the extension's card in `chrome://extensions`.
 
@@ -39,8 +39,8 @@ Developers can also clone the repository and load it the same way: `git clone ht
 - **Remove** (with confirmation) and **Re-add** (re-added videos go to the end)
 - Clipboard: `⌘/Ctrl+C` copy, `⌘/Ctrl+X` cut, switch playlists, `⌘/Ctrl+V` paste (works across tabs)
 - Context menu, light/dark theme
-- Panel footer: an optional **Support me** link (GitHub Sponsors) and a **Rate** link to the store page. After 5 successful bulk actions a rating request is shown once, and never again.
-- Interface in 29 languages: Catalan, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Latvian, Lithuanian, Norwegian, Polish, Portuguese (Brazil and Portugal), Russian, Slovak, Slovenian, Spanish (Spain and Latin America), Swedish, Turkish, Ukrainian and Vietnamese. Switch with the language menu in the panel header (your choice is remembered; by default it follows YouTube's language). English and Turkish are written by the developer; the other translations have not been reviewed by native speakers, so corrections are welcome via [issues](https://github.com/mustafacicek-eee/youtube-playlist-multiselect/issues).
+- Panel footer: an optional **Support me** link (GitHub Sponsors), a **Rate** link to the store page and a **Report a bug** link (the Chrome Web Store support page on Chrome, GitHub issues on Firefox). After 5 successful bulk actions a rating request is shown once, and never again.
+- Interface in 31 languages: Catalan, Chinese (Simplified and Traditional), Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Latvian, Lithuanian, Norwegian, Polish, Portuguese (Brazil and Portugal), Russian, Slovak, Slovenian, Spanish (Spain and Latin America), Swedish, Turkish, Ukrainian and Vietnamese. Switch with the language menu in the panel header (your choice is remembered; by default it follows YouTube's language). English and Turkish are written by the developer; the other translations have not been reviewed by native speakers, so corrections are welcome via [issues](https://github.com/mustafacicek-eee/youtube-playlist-multiselect/issues).
 
 ## Privacy and security
 Full privacy policy: [PRIVACY.md](PRIVACY.md)
@@ -83,7 +83,7 @@ This project is not affiliated with or endorsed by YouTube or Google.
 
 ## Türkçe
 
-YouTube oynatma listelerinde birden fazla videoyu seçip toplu işlem yapmanı sağlayan Chrome eklentisi (Manifest V3): kopyala, taşı, kaldır, sırala, tekrarları ve silinmiş/özel videoları bul. Arayüz 29 dilde kullanılabilir; YouTube'un diline göre seçilir.
+YouTube oynatma listelerinde birden fazla videoyu seçip toplu işlem yapmanızı sağlayan Chrome eklentisi (Manifest V3): kopyala, taşı, kaldır, sırala, tekrarları ve silinmiş/özel videoları bul. Arayüz 31 dilde kullanılabilir; YouTube'un diline göre seçilir.
 
 **Geliştirici:** Mustafa Çiçek · [LinkedIn](https://www.linkedin.com/in/mustafacicek-eee/) · [GitHub](https://github.com/mustafacicek-eee)
 
@@ -91,63 +91,63 @@ YouTube oynatma listelerinde birden fazla videoyu seçip toplu işlem yapmanı s
 Ekran görüntüleri yukarıdaki [Screenshots](#screenshots) bölümünde: oynatma listesi sayfasındaki **☑ Çoklu seçim** düğmesi, TR / EN dil düğmeli panel, **Listeyi sırala** ve **Süreye göre seç** menüleri.
 
 ### Kurulum
-1. [Releases sayfasından](https://github.com/mustafacicek-eee/youtube-playlist-multiselect/releases/latest) en güncel **`youtube-playlist-multiselect-vX.Y.Z.zip`** dosyasını indir ve aç (macOS'ta çift tıkla; Windows'ta sağ tık → *Tümünü Ayıkla*).
-2. Chrome'da `chrome://extensions` adresine git, sağ üstten **Geliştirici modu**nu aç.
-3. **Paketlenmemiş öğe yükle** → açtığın klasörü seç (içinde `manifest.json` olan klasör).
-4. YouTube'da bir oynatma listesi aç (`/playlist?list=…`). Sol altta **☑ Çoklu seçim** düğmesi çıkar.
+1. [Releases sayfasından](https://github.com/mustafacicek-eee/youtube-playlist-multiselect/releases/latest) en güncel **`youtube-playlist-multiselect-vX.Y.Z.zip`** dosyasını indirin ve açın (macOS'ta çift tıklayın; Windows'ta sağ tık → *Tümünü Ayıkla*).
+2. Chrome'da `chrome://extensions` adresine gidin, sağ üstten **Geliştirici modu**nu açın.
+3. **Paketlenmemiş öğe yükle** → açtığınız klasörü seçin (içinde `manifest.json` olan klasör).
+4. YouTube'da bir oynatma listesi açın (`/playlist?list=…`). Sol altta **☑ Çoklu seçim** düğmesi çıkar. Düğme yalnızca oynatma listesi sayfalarında görünür, video izlerken görünmez; **×** ile sayfa yenilenene kadar gizlenebilir.
 
-**Güncelleme:** Releases sayfasından yeni zip'i indir, eski klasörü yenisiyle değiştir, sonra `chrome://extensions` sayfasında eklentinin kartındaki **↻** simgesine bas.
+**Güncelleme:** Releases sayfasından yeni zip'i indirin, eski klasörü yenisiyle değiştirin, sonra `chrome://extensions` sayfasında eklentinin kartındaki **↻** simgesine basın.
 
 Geliştiriciler repoyu klonlayıp aynı şekilde yükleyebilir: `git clone https://github.com/mustafacicek-eee/youtube-playlist-multiselect.git`
 
 ### Özellikler
-- Tık ile seç, **Shift+tık** ile aralık seç, `⌘/Ctrl+A` ile tümünü seç, ↑/↓ ve boşluk ile klavyeden gezin
+- Tık ile seçin, **Shift+tık** ile aralık seçin, `⌘/Ctrl+A` ile tümünü seçin, ↑/↓ ve boşluk ile klavyeden gezinin
 - Başlık/kanal araması ve **Eşleşenleri seç**; **Ters çevir**; **Tekrarları seç** (ilki hariç)
 - **Kanala göre seç:** açılır listede kanallar video sayısıyla (çoktan aza); sağ tıkta "Bu kanaldan tümünü seç"
 - **Süreye göre seç:** 1 dk'dan kısa, 1–10 dk, 10–30 dk, 30–60 dk, 1 saat ve üzeri, süresi belirsiz (canlı/yaklaşan) ya da **özel aralık** (dakika; ondalık için virgül/nokta; üst sınır boşsa sınırsız). Aralıklar alt sınırı dahil, üst sınırı hariç tutar; hazır aralıklar çakışmaz.
 - Kanal/süre seçimleri mevcut seçime **ekler** ve yalnızca görünen (aramaya uyan) videolara uygulanır.
-- **Silinmiş/özel videoları bul:** YouTube'un gizlediği videoları tarar. Bir video yalnızca iki kontrolden de geçerse kaldırılabilir: listede başlığı yoktur **ve** YouTube oEmbed servisi 404 (silinmiş) ya da 403 (özel) döndürür (401 bilerek 'doğrulanamadı' sayılır: gömmesi kapalı sağlam videolar da 401 dönebilir). Hâlâ yayında olup bölgende izlenemeyen videolar ve doğrulanamayanlar hiçbir zaman kaldırılmaz. Kaldırmadan sonra liste yeniden taranır ve sonuç raporlanır.
-- **Kopyala…** / **Taşı…**: kendi listelerinden birine, URL/ID ile herhangi bir listeye ya da yeni (özel/liste dışı/herkese açık) listeye. Hedefte zaten olan videolar atlanır.
+- **Silinmiş/özel videoları bul:** YouTube'un gizlediği videoları tarar. Bir video yalnızca iki kontrolden de geçerse kaldırılabilir: listede başlığı yoktur **ve** YouTube oEmbed servisi 404 (silinmiş) ya da 403 (özel) döndürür (401 bilerek 'doğrulanamadı' sayılır: gömmesi kapalı sağlam videolar da 401 dönebilir). Hâlâ yayında olup bölgenizde izlenemeyen videolar ve doğrulanamayanlar hiçbir zaman kaldırılmaz. Kaldırmadan sonra liste yeniden taranır ve sonuç raporlanır.
+- **Kopyala…** / **Taşı…**: kendi listelerinizden birine, URL/ID ile herhangi bir listeye ya da yeni (özel/liste dışı/herkese açık) listeye. Hedefte zaten olan videolar atlanır.
 - **Başa al / Sona al**: seçilenleri kendi sıralarını koruyarak taşır (en az sayıda taşıma ile)
 - **Listeyi sırala**: başlık, kanal, süre, ters çevir, karıştır. İşlemden sonra sonuç sunucudan yeniden okunup doğrulanır.
 - **Kaldır** (onaylı) ve **Geri ekle** (geri eklenenler liste sonuna gider)
-- Pano: `⌘/Ctrl+C` kopyala, `⌘/Ctrl+X` kes, başka listeye geç, `⌘/Ctrl+V` yapıştır (sekmeler arasında da çalışır)
+- Pano: `⌘/Ctrl+C` ile kopyalayın, `⌘/Ctrl+X` ile kesin, başka listeye geçin, `⌘/Ctrl+V` ile yapıştırın (sekmeler arasında da çalışır)
 - Sağ tık menüsü, açık/koyu tema
-- Panel altı: isteğe bağlı **Destek ol** bağlantısı (GitHub Sponsors) ve mağaza sayfasına giden **Değerlendir** bağlantısı. 5 başarılı toplu işlemden sonra değerlendirme isteği bir kez gösterilir, bir daha gösterilmez.
-- 29 dilde arayüz: Almanca, Çekçe, Danca, Endonezce, Estonca, Felemenkçe, Fince, Fransızca, Hintçe, İngilizce, İspanyolca (İspanya ve Latin Amerika), İsveççe, İtalyanca, Japonca, Katalanca, Korece, Lehçe, Letonca, Litvanca, Norveççe, Portekizce (Brezilya ve Portekiz), Rusça, Slovakça, Slovence, Türkçe, Ukraynaca ve Vietnamca. Panel başlığındaki dil menüsünden değiştirilir (seçim hatırlanır; seçim yapılmamışsa YouTube'un dili kullanılır). Türkçe ve İngilizce geliştirici tarafından yazıldı; diğer çeviriler anadili konuşanlarca gözden geçirilmedi, düzeltmeler için [issue](https://github.com/mustafacicek-eee/youtube-playlist-multiselect/issues) açabilirsin.
+- Panel altı: isteğe bağlı **Destek ol** bağlantısı (GitHub Sponsors), mağaza sayfasına giden **Değerlendir** bağlantısı ve **Hata bildir** bağlantısı (Chrome'da Chrome Web Mağazası destek sayfası, Firefox'ta GitHub issues). 5 başarılı toplu işlemden sonra değerlendirme isteği bir kez gösterilir, bir daha gösterilmez.
+- 31 dilde arayüz: Almanca, Çekçe, Çince (Basitleştirilmiş ve Geleneksel), Danca, Endonezce, Estonca, Felemenkçe, Fince, Fransızca, Hintçe, İngilizce, İspanyolca (İspanya ve Latin Amerika), İsveççe, İtalyanca, Japonca, Katalanca, Korece, Lehçe, Letonca, Litvanca, Norveççe, Portekizce (Brezilya ve Portekiz), Rusça, Slovakça, Slovence, Türkçe, Ukraynaca ve Vietnamca. Panel başlığındaki dil menüsünden değiştirilir (seçim hatırlanır; seçim yapılmamışsa YouTube'un dili kullanılır). Türkçe ve İngilizce geliştirici tarafından yazıldı; diğer çeviriler anadili konuşanlarca gözden geçirilmedi, düzeltmeler için [issue](https://github.com/mustafacicek-eee/youtube-playlist-multiselect/issues) açabilirsiniz.
 
 ### Gizlilik ve güvenlik
 Gizlilik politikasının tamamı: [PRIVACY.md](PRIVACY.md)
 
 - `permissions` alanı boş: eklenti hiçbir Chrome izni istemez, yalnızca `https://www.youtube.com/*` sayfalarında çalışır.
-- Tüm istekler YouTube'un kendi web istemcisinin kullandığı `youtube.com/youtubei/v1/...` uç noktalarına, senin oturumunla gider. Üçüncü tarafa veri gönderilmez, analitik yoktur.
-- Pano verisi, dil seçimin, arama modu ve tek seferlik değerlendirme isteği sayacı yalnızca tarayıcının `youtube.com` localStorage'ında (`msx.clipboard.v1`, `msx.lang.v1`, `msx.regex.v1`, `msx.rate.v1`) tutulur.
+- Tüm istekler YouTube'un kendi web istemcisinin kullandığı `youtube.com/youtubei/v1/...` uç noktalarına, sizin oturumunuzla gider. Üçüncü tarafa veri gönderilmez, analitik yoktur.
+- Pano verisi, dil seçiminiz, arama modu ve tek seferlik değerlendirme isteği sayacı yalnızca tarayıcının `youtube.com` localStorage'ında (`msx.clipboard.v1`, `msx.lang.v1`, `msx.regex.v1`, `msx.rate.v1`) tutulur.
 
 ### Doğrulama durumu (2026-09-24)
 **Oturum açık gerçek hesapta, geçici özel test listelerinde canlı doğrulandı:**
-- Liste okuma (oturumlu), listelerini getirme (`get_add_to_playlist`), SAPISIDHASH yetkilendirmesi
+- Liste okuma (oturumlu), listelerinizi getirme (`get_add_to_playlist`), SAPISIDHASH yetkilendirmesi
 - Liste oluşturma, ekleme, kaldırma, geri ekleme, kopyalama (tekrar atlama), taşıma
 - Sıralama: önüne/arkasına taşıma, 20'lik toplu gönderim; arayüzden 236 videoluk başlık sıralaması (210 taşıma, ~15 sn) sunucuda doğrulandı
 - Arayüz: panel, shift aralık seçimi, kanal/süre seçimi (beklenen sayılarla birebir), sona alma, Delete ile kaldırma + Geri ekle, Kopyala… penceresi, ⌘C/⌘V ile listeler arası yapıştırma, YouTube içi sayfa geçişini algılama, Trusted Types (0 ihlal)
-- Gizli video tespiti iki biçimde de: başkasının listesi (982 videoda 8 silinmiş, 2 özel, 35 bölge kısıtlı) ve kendi listen (bölge kısıtlı video doğru korundu)
+- Gizli video tespiti iki biçimde de: başkasının listesi (982 videoda 8 silinmiş, 2 özel, 35 bölge kısıtlı) ve kendi listeniz (bölge kısıtlı video doğru korundu)
 
 **Doğrulanamayanlar:**
-- Kendi listende **gerçekten silinmiş** bir satırın kaldırılması: YouTube silinmiş videoların listeye eklenmesine izin vermiyor (hem tek tek hem liste aktarmada sessizce atlıyor), bu yüzden test satırı oluşturulamadı. Kaldırma yöntemi (satırın kendi `setVideoId`'si ile `ACTION_REMOVE_VIDEO`) ayrıca canlı doğrulandı; işlem sonrası yeniden tarama sonucu dürüstçe raporlar.
+- Kendi listenizde **gerçekten silinmiş** bir satırın kaldırılması: YouTube silinmiş videoların listeye eklenmesine izin vermiyor (hem tek tek hem liste aktarmada sessizce atlıyor), bu yüzden test satırı oluşturulamadı. Kaldırma yöntemi (satırın kendi `setVideoId`'si ile `ACTION_REMOVE_VIDEO`) ayrıca canlı doğrulandı; işlem sonrası yeniden tarama sonucu dürüstçe raporlar.
 - Panel açıkken YouTube kısayollarının (ör. `k`, boşluk) tetiklenmemesi: panelde basılan tuşlar sayfanın normal dinleyicilerine ulaşmıyor (ölçüldü), ancak test tarayıcısında YouTube kısayolları hiç çalışmadığı için karşılaştırmalı test yapılamadı.
 - YouTube iç API'lerini habersiz değiştirebilir; o durumda eklenti hata mesajı gösterir. Taşıma ve sıralama video silmez.
 
 ### Sınırlamalar
 - YouTube'un gizlediği erişilemeyen videolar ana listede görünmez; **Silinmiş/özel videoları bul** ile ayrıca taranır.
 - Otomatik karışık listeler (`RD…`) düzenlenemez, yalnızca kopyalanabilir.
-- **Beğenilen videolar** normal bir liste değildir. Bu listede **Kaldır**, **Kes** ve **Taşı…** videodaki beğenini geri alır (YouTube'un kendi beğen düğmesine tekrar basmakla aynı). Sıralama, Başa al / Sona al, Yapıştır, Geri ekle ve Silinmiş/özel videoları bul bu listede kapalıdır.
-- Eklenti **hiçbir zaman video beğenmez**; senin adına izlenme, beğeni ya da abone sayılarını değiştirmez. Yalnızca senin tıkladığın işlemi, kendi hesabınla yapar.
-- Değişiklikten sonra YouTube'un kendi sayfası eski hâli gösterebilir; paneldeki **Sayfayı yenile** ile güncelle.
+- **Beğenilen videolar** normal bir liste değildir. Bu listede **Kaldır**, **Kes** ve **Taşı…** videodaki beğeninizi geri alır (YouTube'un kendi beğen düğmesine tekrar basmakla aynı). Sıralama, Başa al / Sona al, Yapıştır, Geri ekle ve Silinmiş/özel videoları bul bu listede kapalıdır.
+- Eklenti **hiçbir zaman video beğenmez**; sizin adınıza izlenme, beğeni ya da abone sayılarını değiştirmez. Yalnızca sizin tıkladığınız işlemi, kendi hesabınızla yapar.
+- Değişiklikten sonra YouTube'un kendi sayfası eski hâli gösterebilir; paneldeki **Sayfayı yenile** ile güncelleyin.
 
 ### Geri bildirim ve destek
-Eklenti ücretsiz ve açık kaynaklıdır. En değerli katkı hata bildirimi ve fikirlerdir: [bir issue aç](https://github.com/mustafacicek-eee/youtube-playlist-multiselect/issues). Soranlar için bir [GitHub Sponsors](https://github.com/sponsors/mustafacicek-eee) sayfası da var; tamamen isteğe bağlıdır.
+Eklenti ücretsiz ve açık kaynaklıdır. En değerli katkı hata bildirimi ve fikirlerdir: [bir issue açın](https://github.com/mustafacicek-eee/youtube-playlist-multiselect/issues). Soranlar için bir [GitHub Sponsors](https://github.com/sponsors/mustafacicek-eee) sayfası da var; tamamen isteğe bağlıdır.
 
 ### Lisans
-[MIT](LICENSE) © 2026 Mustafa Çiçek. Kodu kullanabilir, değiştirebilir ve paylaşabilirsin; telif satırının korunması gerekir.
+[MIT](LICENSE) © 2026 Mustafa Çiçek. Kodu kullanabilir, değiştirebilir ve paylaşabilirsiniz; telif satırının korunması gerekir.
 
 Bu proje YouTube veya Google ile bağlantılı değildir ve onlar tarafından onaylanmamıştır.
 

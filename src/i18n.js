@@ -55,6 +55,7 @@
       deadPartial: '{0} video kaldırıldı; {1} video hâlâ listede görünüyor. YouTube isteği uygulamamış olabilir, bir süre sonra tekrar dene.', total: 'toplam {0}', keys: 'Kısayollar: ⇧ tık = aralık, ⌘/Ctrl+A, ⌘/Ctrl+C/X/V, Del = kaldır, Esc',
       langLabel: 'Dil', rate: '♥ Değerlendir', rateAsk: 'İşine yaradıysa bir değerlendirme bırakır mısın?', support: '☕ Destek ol', errNoCfg: 'YouTube yapılandırması (ytcfg) bulunamadı. Sayfayı yenileyin.', errListRead: 'Liste okunamadı (gizli, silinmiş ya da erişim yok olabilir).',
       errEditFailed: 'Liste düzenleme başarısız: {0}', errCreate: 'Liste oluşturulamadı.', errSafety: 'Güvenlik denetimi: beklenmeyen video kimliği.',
+      hide: 'Gizle', bug: 'Hata bildir',
     },
     en: {
       launcher: 'Multiselect', loading: 'Loading… {0}', videos: '{0} videos', hiddenNote: ' · {0} unavailable videos hidden by YouTube',
@@ -101,6 +102,7 @@
       deadPartial: '{0} removed; {1} still appear in the playlist. YouTube may not have applied the request, try again later.', total: 'total {0}', keys: 'Shortcuts: ⇧ click = range, ⌘/Ctrl+A, ⌘/Ctrl+C/X/V, Del = remove, Esc',
       langLabel: 'Language', rate: '♥ Rate', rateAsk: 'If it helped, would you leave a rating?', support: '☕ Support me', errNoCfg: 'YouTube configuration (ytcfg) not found. Refresh the page.', errListRead: 'Could not read the playlist (it may be private, deleted or inaccessible).',
       errEditFailed: 'Playlist edit failed: {0}', errCreate: 'Could not create the playlist.', errSafety: 'Safety check: unexpected video ID.',
+      hide: 'Hide', bug: 'Report a bug',
     },
     es: {
       launcher: 'Selección múltiple', loading: 'Cargando… {0}', videos: '{0} vídeos', hiddenNote: ' · {0} vídeos no disponibles ocultos por YouTube',
@@ -147,6 +149,7 @@
       deadPartial: '{0} quitados; {1} siguen apareciendo en la lista. Puede que YouTube no haya aplicado la solicitud; inténtalo más tarde.', total: 'total {0}', keys: 'Atajos: ⇧ clic = rango, ⌘/Ctrl+A, ⌘/Ctrl+C/X/V, Supr = quitar, Esc',
       langLabel: 'Idioma', rate: '♥ Valorar', rateAsk: '¿Te ha servido? ¿Dejarías una valoración?', support: '☕ Apóyame', errNoCfg: 'No se ha encontrado la configuración de YouTube (ytcfg). Actualiza la página.', errListRead: 'No se ha podido leer la lista (puede ser privada, estar eliminada o no tener acceso).',
       errEditFailed: 'Error al editar la lista: {0}', errCreate: 'No se ha podido crear la lista.', errSafety: 'Comprobación de seguridad: ID de vídeo inesperado.',
+      hide: 'Ocultar', bug: 'Informar de un error',
     },
     pt_BR: {
       launcher: 'Seleção múltipla', loading: 'Carregando… {0}', videos: '{0} vídeos', hiddenNote: ' · {0} vídeos indisponíveis ocultos pelo YouTube',
@@ -193,6 +196,7 @@
       deadPartial: '{0} removidos; {1} ainda aparecem na playlist. O YouTube pode não ter aplicado a solicitação; tente mais tarde.', total: 'total {0}', keys: 'Atalhos: ⇧ clique = intervalo, ⌘/Ctrl+A, ⌘/Ctrl+C/X/V, Del = remover, Esc',
       langLabel: 'Idioma', rate: '♥ Avaliar', rateAsk: 'Se foi útil, que tal deixar uma avaliação?', support: '☕ Apoie-me', errNoCfg: 'A configuração do YouTube (ytcfg) não foi encontrada. Atualize a página.', errListRead: 'Não foi possível ler a playlist (pode ser privada, ter sido excluída ou estar inacessível).',
       errEditFailed: 'Falha ao editar a playlist: {0}', errCreate: 'Não foi possível criar a playlist.', errSafety: 'Verificação de segurança: ID de vídeo inesperado.',
+      hide: 'Ocultar', bug: 'Relatar um problema',
     },
     pt_PT: {
       launcher: 'Seleção múltipla', loading: 'A carregar… {0}', videos: '{0} vídeos', hiddenNote: ' · {0} vídeos indisponíveis ocultados pelo YouTube',
@@ -239,6 +243,7 @@
       deadPartial: '{0} removidos; {1} continuam a aparecer na playlist. O YouTube pode não ter aplicado o pedido; tente mais tarde.', total: 'total {0}', keys: 'Atalhos: ⇧ clique = intervalo, ⌘/Ctrl+A, ⌘/Ctrl+C/X/V, Del = remover, Esc',
       langLabel: 'Idioma', rate: '♥ Avaliar', rateAsk: 'Se foi útil, pode deixar uma avaliação?', support: '☕ Apoie-me', errNoCfg: 'A configuração do YouTube (ytcfg) não foi encontrada. Atualize a página.', errListRead: 'Não foi possível ler a playlist (pode ser privada, ter sido eliminada ou estar inacessível).',
       errEditFailed: 'Falha ao editar a playlist: {0}', errCreate: 'Não foi possível criar a playlist.', errSafety: 'Verificação de segurança: ID de vídeo inesperado.',
+      hide: 'Ocultar', bug: 'Comunicar um erro',
     },
     de: {
       launcher: 'Mehrfachauswahl', loading: 'Wird geladen… {0}', videos: '{0} Videos', hiddenNote: ' · {0} nicht verfügbare Videos von YouTube ausgeblendet',
@@ -285,6 +290,7 @@
       deadPartial: '{0} entfernt; {1} erscheinen weiterhin in der Playlist. YouTube hat die Anfrage möglicherweise nicht umgesetzt; versuche es später erneut.', total: 'gesamt {0}', keys: 'Tastenkürzel: ⇧ Klick = Bereich, ⌘/Strg+A, ⌘/Strg+C/X/V, Entf = entfernen, Esc',
       langLabel: 'Sprache', rate: '♥ Bewerten', rateAsk: 'Hat es dir geholfen? Dann freue ich mich über eine Bewertung.', support: '☕ Unterstütze mich', errNoCfg: 'YouTube-Konfiguration (ytcfg) nicht gefunden. Aktualisiere die Seite.', errListRead: 'Die Playlist konnte nicht gelesen werden (möglicherweise privat, gelöscht oder kein Zugriff).',
       errEditFailed: 'Bearbeiten der Playlist fehlgeschlagen: {0}', errCreate: 'Die Playlist konnte nicht erstellt werden.', errSafety: 'Sicherheitsprüfung: unerwartete Video-ID.',
+      hide: 'Ausblenden', bug: 'Fehler melden',
     },
     fr: {
       launcher: 'Sélection multiple', loading: 'Chargement… {0}', videos: '{0} vidéos', hiddenNote: ' · {0} vidéos indisponibles masquées par YouTube',
@@ -331,6 +337,7 @@
       deadPartial: '{0} retirées ; {1} apparaissent encore dans la playlist. YouTube n’a peut-être pas appliqué la demande ; réessayez plus tard.', total: 'total {0}', keys: 'Raccourcis : ⇧ clic = plage, ⌘/Ctrl+A, ⌘/Ctrl+C/X/V, Suppr = retirer, Échap',
       langLabel: 'Langue', rate: '♥ Noter', rateAsk: 'Si cela vous a aidé, pourriez-vous laisser une note ?', support: '☕ Me soutenir', errNoCfg: 'Configuration YouTube (ytcfg) introuvable. Actualisez la page.', errListRead: 'Impossible de lire la playlist (elle est peut-être privée, supprimée ou inaccessible).',
       errEditFailed: 'Échec de la modification de la playlist : {0}', errCreate: 'Impossible de créer la playlist.', errSafety: 'Contrôle de sécurité : identifiant de vidéo inattendu.',
+      hide: 'Masquer', bug: 'Signaler un bug',
     },
     it: {
       launcher: 'Selezione multipla', loading: 'Caricamento… {0}', videos: '{0} video', hiddenNote: ' · {0} video non disponibili nascosti da YouTube',
@@ -377,6 +384,7 @@
       deadPartial: '{0} rimossi; {1} compaiono ancora nella playlist. YouTube potrebbe non aver applicato la richiesta; riprova più tardi.', total: 'totale {0}', keys: 'Scorciatoie: ⇧ clic = intervallo, ⌘/Ctrl+A, ⌘/Ctrl+C/X/V, Canc = rimuovi, Esc',
       langLabel: 'Lingua', rate: '♥ Valuta', rateAsk: 'Ti è stato utile? Lasceresti una valutazione?', support: '☕ Sostienimi', errNoCfg: 'Configurazione di YouTube (ytcfg) non trovata. Aggiorna la pagina.', errListRead: 'Impossibile leggere la playlist (potrebbe essere privata, eliminata o non accessibile).',
       errEditFailed: 'Modifica della playlist non riuscita: {0}', errCreate: 'Impossibile creare la playlist.', errSafety: 'Controllo di sicurezza: ID video imprevisto.',
+      hide: 'Nascondi', bug: 'Segnala un bug',
     },
     nl: {
       launcher: 'Meervoudige selectie', loading: 'Laden… {0}', videos: '{0} video’s', hiddenNote: ' · {0} niet-beschikbare video’s verborgen door YouTube',
@@ -423,6 +431,7 @@
       deadPartial: '{0} weggehaald; {1} staan nog in de playlist. YouTube heeft het verzoek mogelijk niet uitgevoerd; probeer het later opnieuw.', total: 'totaal {0}', keys: 'Sneltoetsen: ⇧ klik = bereik, ⌘/Ctrl+A, ⌘/Ctrl+C/X/V, Del = verwijderen, Esc',
       langLabel: 'Taal', rate: '♥ Beoordelen', rateAsk: 'Heeft het je geholpen? Laat dan een beoordeling achter.', support: '☕ Steun mij', errNoCfg: 'YouTube-configuratie (ytcfg) niet gevonden. Vernieuw de pagina.', errListRead: 'De playlist kon niet worden gelezen (mogelijk privé, verwijderd of geen toegang).',
       errEditFailed: 'Bewerken van de playlist mislukt: {0}', errCreate: 'De playlist kon niet worden gemaakt.', errSafety: 'Veiligheidscontrole: onverwachte video-ID.',
+      hide: 'Verbergen', bug: 'Fout melden',
     },
     ca: {
       launcher: 'Selecció múltiple', loading: 'S’està carregant… {0}', videos: '{0} vídeos', hiddenNote: ' · {0} vídeos no disponibles amagats per YouTube',
@@ -469,6 +478,7 @@
       deadPartial: 'Se n’han tret {0}; {1} encara apareixen a la llista. Pot ser que YouTube no hagi aplicat la sol·licitud; torna-ho a provar més tard.', total: 'total {0}', keys: 'Dreceres: ⇧ clic = interval, ⌘/Ctrl+A, ⌘/Ctrl+C/X/V, Supr = treu, Esc',
       langLabel: 'Idioma', rate: '♥ Valora', rateAsk: 'T’ha estat útil? Deixaries una valoració?', support: '☕ Dona’m suport', errNoCfg: 'No s’ha trobat la configuració de YouTube (ytcfg). Actualitza la pàgina.', errListRead: 'No s’ha pogut llegir la llista (pot ser privada, suprimida o inaccessible).',
       errEditFailed: 'No s’ha pogut editar la llista: {0}', errCreate: 'No s’ha pogut crear la llista.', errSafety: 'Comprovació de seguretat: ID de vídeo inesperat.',
+      hide: 'Amaga', bug: 'Informa d’un error',
     },
     sv: {
       launcher: 'Flerval', loading: 'Läser in… {0}', videos: '{0} videor', hiddenNote: ' · {0} otillgängliga videor dolda av YouTube',
@@ -515,6 +525,7 @@
       deadPartial: '{0} har tagits bort; {1} visas fortfarande i spellistan. YouTube kanske inte har genomfört begäran; försök igen senare.', total: 'totalt {0}', keys: 'Kortkommandon: ⇧ klick = intervall, ⌘/Ctrl+A, ⌘/Ctrl+C/X/V, Del = ta bort, Esc',
       langLabel: 'Språk', rate: '♥ Betygsätt', rateAsk: 'Var det till hjälp? Lämna gärna ett betyg.', support: '☕ Stöd mig', errNoCfg: 'YouTube-konfigurationen (ytcfg) hittades inte. Uppdatera sidan.', errListRead: 'Spellistan kunde inte läsas (den kan vara privat, raderad eller otillgänglig).',
       errEditFailed: 'Det gick inte att redigera spellistan: {0}', errCreate: 'Det gick inte att skapa spellistan.', errSafety: 'Säkerhetskontroll: oväntat video-ID.',
+      hide: 'Dölj', bug: 'Rapportera ett fel',
     },
     no: {
       launcher: 'Flervalg', loading: 'Laster inn… {0}', videos: '{0} videoer', hiddenNote: ' · {0} utilgjengelige videoer skjult av YouTube',
@@ -561,6 +572,7 @@
       deadPartial: '{0} er fjernet; {1} vises fortsatt i spillelisten. YouTube har kanskje ikke utført forespørselen; prøv igjen senere.', total: 'totalt {0}', keys: 'Hurtigtaster: ⇧ klikk = område, ⌘/Ctrl+A, ⌘/Ctrl+C/X/V, Del = fjern, Esc',
       langLabel: 'Språk', rate: '♥ Gi vurdering', rateAsk: 'Var det nyttig? Legg gjerne igjen en vurdering.', support: '☕ Støtt meg', errNoCfg: 'Fant ikke YouTube-konfigurasjonen (ytcfg). Oppdater siden.', errListRead: 'Spillelisten kunne ikke leses (den kan være privat, slettet eller utilgjengelig).',
       errEditFailed: 'Kunne ikke redigere spillelisten: {0}', errCreate: 'Kunne ikke opprette spillelisten.', errSafety: 'Sikkerhetskontroll: uventet video-ID.',
+      hide: 'Skjul', bug: 'Rapporter en feil',
     },
     da: {
       launcher: 'Multivalg', loading: 'Indlæser… {0}', videos: '{0} videoer', hiddenNote: ' · {0} utilgængelige videoer skjult af YouTube',
@@ -607,6 +619,7 @@
       deadPartial: '{0} er fjernet; {1} vises stadig i playlisten. YouTube har måske ikke gennemført anmodningen; prøv igen senere.', total: 'i alt {0}', keys: 'Genveje: ⇧ klik = interval, ⌘/Ctrl+A, ⌘/Ctrl+C/X/V, Del = fjern, Esc',
       langLabel: 'Sprog', rate: '♥ Bedøm', rateAsk: 'Var det en hjælp? Giv gerne en bedømmelse.', support: '☕ Støt mig', errNoCfg: 'YouTube-konfigurationen (ytcfg) blev ikke fundet. Opdater siden.', errListRead: 'Playlisten kunne ikke læses (den kan være privat, slettet eller utilgængelig).',
       errEditFailed: 'Playlisten kunne ikke redigeres: {0}', errCreate: 'Playlisten kunne ikke oprettes.', errSafety: 'Sikkerhedstjek: uventet video-id.',
+      hide: 'Skjul', bug: 'Rapportér en fejl',
     },
     fi: {
       launcher: 'Monivalinta', loading: 'Ladataan… {0}', videos: 'Videoita: {0}', hiddenNote: ' · YouTuben piilottamia videoita, jotka eivät ole saatavilla: {0}',
@@ -653,6 +666,7 @@
       deadPartial: 'Poistettu: {0}; soittolistassa näkyy edelleen: {1}. YouTube ei ehkä toteuttanut pyyntöä; yritä myöhemmin uudelleen.', total: 'yhteensä {0}', keys: 'Pikanäppäimet: ⇧ klikkaus = alue, ⌘/Ctrl+A, ⌘/Ctrl+C/X/V, Del = poista, Esc',
       langLabel: 'Kieli', rate: '♥ Arvioi', rateAsk: 'Oliko tästä apua? Jätä halutessasi arvio.', support: '☕ Tue minua', errNoCfg: 'YouTuben määrityksiä (ytcfg) ei löytynyt. Päivitä sivu.', errListRead: 'Soittolistaa ei voitu lukea (se voi olla yksityinen, poistettu tai ei käytettävissä).',
       errEditFailed: 'Soittolistan muokkaus epäonnistui: {0}', errCreate: 'Soittolistaa ei voitu luoda.', errSafety: 'Turvatarkistus: odottamaton videon tunnus.',
+      hide: 'Piilota', bug: 'Ilmoita virheestä',
     },
     ru: {
       launcher: 'Мультивыбор', loading: 'Загрузка… {0}', videos: '{0} видео', hiddenNote: ' · {0} недоступных видео скрыто YouTube',
@@ -699,6 +713,7 @@
       deadPartial: 'Убрано: {0}; всё ещё отображается в плейлисте: {1}. Возможно, YouTube не выполнил запрос; повторите попытку позже.', total: 'всего {0}', keys: 'Клавиши: ⇧ клик = диапазон, ⌘/Ctrl+A, ⌘/Ctrl+C/X/V, Del = убрать, Esc',
       langLabel: 'Язык', rate: '♥ Оценить', rateAsk: 'Если расширение помогло, оставьте, пожалуйста, оценку.', support: '☕ Поддержать меня', errNoCfg: 'Конфигурация YouTube (ytcfg) не найдена. Обновите страницу.', errListRead: 'Не удалось прочитать плейлист (возможно, он закрыт, удалён или недоступен).',
       errEditFailed: 'Не удалось изменить плейлист: {0}', errCreate: 'Не удалось создать плейлист.', errSafety: 'Проверка безопасности: неожиданный идентификатор видео.',
+      hide: 'Скрыть', bug: 'Сообщить об ошибке',
     },
     uk: {
       launcher: 'Мультивибір', loading: 'Завантаження… {0}', videos: '{0} відео', hiddenNote: ' · {0} недоступних відео приховано YouTube',
@@ -745,6 +760,7 @@
       deadPartial: 'Вилучено: {0}; досі відображається у списку: {1}. Можливо, YouTube не виконав запит; спробуйте пізніше.', total: 'усього {0}', keys: 'Клавіші: ⇧ клік = діапазон, ⌘/Ctrl+A, ⌘/Ctrl+C/X/V, Del = вилучити, Esc',
       langLabel: 'Мова', rate: '♥ Оцінити', rateAsk: 'Якщо розширення стало в пригоді, залиште, будь ласка, оцінку.', support: '☕ Підтримати мене', errNoCfg: 'Конфігурацію YouTube (ytcfg) не знайдено. Оновіть сторінку.', errListRead: 'Не вдалося прочитати список (можливо, він приватний, видалений або недоступний).',
       errEditFailed: 'Не вдалося змінити список: {0}', errCreate: 'Не вдалося створити список.', errSafety: 'Перевірка безпеки: неочікуваний ідентифікатор відео.',
+      hide: 'Приховати', bug: 'Повідомити про помилку',
     },
     pl: {
       launcher: 'Zaznaczanie wielu', loading: 'Wczytywanie… {0}', videos: 'Filmy: {0}', hiddenNote: ' · niedostępne filmy ukryte przez YouTube: {0}',
@@ -791,6 +807,7 @@
       deadPartial: 'Usunięto: {0}; nadal widoczne na playliście: {1}. YouTube mógł nie wykonać żądania; spróbuj później.', total: 'łącznie {0}', keys: 'Skróty: ⇧ klik = zakres, ⌘/Ctrl+A, ⌘/Ctrl+C/X/V, Del = usuń, Esc',
       langLabel: 'Język', rate: '♥ Oceń', rateAsk: 'Jeśli rozszerzenie pomogło, zostaw ocenę.', support: '☕ Wesprzyj mnie', errNoCfg: 'Nie znaleziono konfiguracji YouTube (ytcfg). Odśwież stronę.', errListRead: 'Nie udało się odczytać playlisty (może być prywatna, usunięta lub niedostępna).',
       errEditFailed: 'Nie udało się edytować playlisty: {0}', errCreate: 'Nie udało się utworzyć playlisty.', errSafety: 'Kontrola bezpieczeństwa: nieoczekiwany identyfikator filmu.',
+      hide: 'Ukryj', bug: 'Zgłoś błąd',
     },
     cs: {
       launcher: 'Hromadný výběr', loading: 'Načítání… {0}', videos: 'Videa: {0}', hiddenNote: ' · nedostupná videa skrytá YouTube: {0}',
@@ -837,6 +854,7 @@
       deadPartial: 'Odebráno: {0}; v playlistu se stále zobrazuje: {1}. YouTube možná požadavek neprovedl; zkuste to později.', total: 'celkem {0}', keys: 'Zkratky: ⇧ klik = rozsah, ⌘/Ctrl+A, ⌘/Ctrl+C/X/V, Del = odebrat, Esc',
       langLabel: 'Jazyk', rate: '♥ Ohodnotit', rateAsk: 'Pokud vám rozšíření pomohlo, zanechte prosím hodnocení.', support: '☕ Podpořte mě', errNoCfg: 'Konfigurace YouTube (ytcfg) nebyla nalezena. Obnovte stránku.', errListRead: 'Playlist se nepodařilo načíst (může být soukromý, smazaný nebo nedostupný).',
       errEditFailed: 'Úprava playlistu se nezdařila: {0}', errCreate: 'Playlist se nepodařilo vytvořit.', errSafety: 'Bezpečnostní kontrola: neočekávané ID videa.',
+      hide: 'Skrýt', bug: 'Nahlásit chybu',
     },
     sk: {
       launcher: 'Hromadný výber', loading: 'Načítava sa… {0}', videos: 'Videá: {0}', hiddenNote: ' · nedostupné videá skryté službou YouTube: {0}',
@@ -883,6 +901,7 @@
       deadPartial: 'Odobraté: {0}; v playliste sa stále zobrazuje: {1}. YouTube možno požiadavku nevykonal; skúste to neskôr.', total: 'spolu {0}', keys: 'Skratky: ⇧ klik = rozsah, ⌘/Ctrl+A, ⌘/Ctrl+C/X/V, Del = odstrániť, Esc',
       langLabel: 'Jazyk', rate: '♥ Ohodnotiť', rateAsk: 'Ak vám rozšírenie pomohlo, zanechajte prosím hodnotenie.', support: '☕ Podporte ma', errNoCfg: 'Konfigurácia YouTube (ytcfg) sa nenašla. Obnovte stránku.', errListRead: 'Playlist sa nepodarilo načítať (môže byť súkromný, odstránený alebo nedostupný).',
       errEditFailed: 'Úprava playlistu zlyhala: {0}', errCreate: 'Playlist sa nepodarilo vytvoriť.', errSafety: 'Bezpečnostná kontrola: neočakávané ID videa.',
+      hide: 'Skryť', bug: 'Nahlásiť chybu',
     },
     sl: {
       launcher: 'Večkratna izbira', loading: 'Nalaganje… {0}', videos: 'Videoposnetki: {0}', hiddenNote: ' · nedostopni videoposnetki, ki jih skriva YouTube: {0}',
@@ -929,6 +948,7 @@
       deadPartial: 'Odstranjeno: {0}; na seznamu se še prikazuje: {1}. YouTube morda ni izvedel zahteve; poskusite pozneje.', total: 'skupaj {0}', keys: 'Bližnjice: ⇧ klik = obseg, ⌘/Ctrl+A, ⌘/Ctrl+C/X/V, Del = odstrani, Esc',
       langLabel: 'Jezik', rate: '♥ Oceni', rateAsk: 'Če vam je razširitev pomagala, vas prosim za oceno.', support: '☕ Podpri me', errNoCfg: 'Konfiguracije YouTube (ytcfg) ni bilo mogoče najti. Osvežite stran.', errListRead: 'Seznama ni bilo mogoče prebrati (morda je zaseben, izbrisan ali nedostopen).',
       errEditFailed: 'Urejanje seznama ni uspelo: {0}', errCreate: 'Seznama ni bilo mogoče ustvariti.', errSafety: 'Varnostno preverjanje: nepričakovan ID videoposnetka.',
+      hide: 'Skrij', bug: 'Prijavi napako',
     },
     lt: {
       launcher: 'Keleto žymėjimas', loading: 'Įkeliama… {0}', videos: 'Vaizdo įrašai: {0}', hiddenNote: ' · „YouTube“ slepiami nepasiekiami vaizdo įrašai: {0}',
@@ -975,6 +995,7 @@
       deadPartial: 'Pašalinta: {0}; grojaraštyje vis dar rodoma: {1}. „YouTube“ galėjo neįvykdyti užklausos; bandykite vėliau.', total: 'iš viso {0}', keys: 'Spartieji klavišai: ⇧ spustelėjimas = intervalas, ⌘/Ctrl+A, ⌘/Ctrl+C/X/V, Del = pašalinti, Esc',
       langLabel: 'Kalba', rate: '♥ Įvertinti', rateAsk: 'Jei plėtinys padėjo, palikite įvertinimą.', support: '☕ Paremkite mane', errNoCfg: '„YouTube“ konfigūracija (ytcfg) nerasta. Atnaujinkite puslapį.', errListRead: 'Nepavyko nuskaityti grojaraščio (jis gali būti privatus, ištrintas arba nepasiekiamas).',
       errEditFailed: 'Nepavyko redaguoti grojaraščio: {0}', errCreate: 'Nepavyko sukurti grojaraščio.', errSafety: 'Saugos patikra: netikėtas vaizdo įrašo ID.',
+      hide: 'Slėpti', bug: 'Pranešti apie klaidą',
     },
     lv: {
       launcher: 'Vairāku atlase', loading: 'Notiek ielāde… {0}', videos: 'Videoklipi: {0}', hiddenNote: ' · YouTube paslēptie nepieejamie videoklipi: {0}',
@@ -1021,6 +1042,7 @@
       deadPartial: 'Noņemti: {0}; atskaņošanas sarakstā joprojām redzami: {1}. Iespējams, YouTube neizpildīja pieprasījumu; mēģiniet vēlāk.', total: 'kopā {0}', keys: 'Īsinājumtaustiņi: ⇧ klikšķis = diapazons, ⌘/Ctrl+A, ⌘/Ctrl+C/X/V, Del = noņemt, Esc',
       langLabel: 'Valoda', rate: '♥ Novērtēt', rateAsk: 'Ja paplašinājums palīdzēja, lūdzu, atstājiet vērtējumu.', support: '☕ Atbalstiet mani', errNoCfg: 'YouTube konfigurācija (ytcfg) nav atrasta. Atsvaidziniet lapu.', errListRead: 'Atskaņošanas sarakstu neizdevās nolasīt (tas var būt privāts, dzēsts vai nepieejams).',
       errEditFailed: 'Neizdevās rediģēt atskaņošanas sarakstu: {0}', errCreate: 'Neizdevās izveidot atskaņošanas sarakstu.', errSafety: 'Drošības pārbaude: neparedzēts videoklipa ID.',
+      hide: 'Paslēpt', bug: 'Ziņot par kļūdu',
     },
     et: {
       launcher: 'Mitmikvalik', loading: 'Laadimine… {0}', videos: 'Videoid: {0}', hiddenNote: ' · YouTube’i peidetud kättesaamatuid videoid: {0}',
@@ -1067,6 +1089,7 @@
       deadPartial: 'Eemaldatud: {0}; esitusloendis endiselt nähtaval: {1}. YouTube ei pruukinud taotlust täita; proovige hiljem uuesti.', total: 'kokku {0}', keys: 'Otseteed: ⇧ klõps = vahemik, ⌘/Ctrl+A, ⌘/Ctrl+C/X/V, Del = eemalda, Esc',
       langLabel: 'Keel', rate: '♥ Hinda', rateAsk: 'Kui laiendusest oli abi, jätke palun hinnang.', support: '☕ Toeta mind', errNoCfg: 'YouTube’i konfiguratsiooni (ytcfg) ei leitud. Värskendage lehte.', errListRead: 'Esitusloendit ei õnnestunud lugeda (see võib olla privaatne, kustutatud või kättesaamatu).',
       errEditFailed: 'Esitusloendi muutmine ebaõnnestus: {0}', errCreate: 'Esitusloendit ei õnnestunud luua.', errSafety: 'Turvakontroll: ootamatu video ID.',
+      hide: 'Peida', bug: 'Teata veast',
     },
     ja: {
       launcher: '複数選択', loading: '読み込み中… {0}', videos: '{0} 本の動画', hiddenNote: ' · 利用できない動画 {0} 本を YouTube が非表示にしています',
@@ -1113,6 +1136,7 @@
       deadPartial: '{0} 本を取り除きました。{1} 本はまだ再生リストに表示されています。YouTube がリクエストを反映していない可能性があります。しばらくしてからもう一度お試しください。', total: '合計 {0}', keys: 'ショートカット: ⇧ クリック = 範囲、⌘/Ctrl+A、⌘/Ctrl+C/X/V、Del = 削除、Esc',
       langLabel: '言語', rate: '♥ 評価する', rateAsk: '役に立ったら、評価をお願いできますか？', support: '☕ 作者を支援', errNoCfg: 'YouTube の設定（ytcfg）が見つかりません。ページを更新してください。', errListRead: '再生リストを読み込めませんでした（非公開、削除済み、またはアクセス権がない可能性があります）。',
       errEditFailed: '再生リストの編集に失敗しました: {0}', errCreate: '再生リストを作成できませんでした。', errSafety: '安全チェック: 予期しない動画 ID です。',
+      hide: '非表示', bug: '不具合を報告',
     },
     ko: {
       launcher: '다중 선택', loading: '로드 중… {0}', videos: '동영상 {0}개', hiddenNote: ' · YouTube에서 숨긴 사용할 수 없는 동영상 {0}개',
@@ -1159,6 +1183,7 @@
       deadPartial: '{0}개를 제거했습니다. {1}개는 아직 재생목록에 표시됩니다. YouTube에서 요청을 적용하지 않았을 수 있으니 나중에 다시 시도하세요.', total: '총 {0}', keys: '단축키: ⇧ 클릭 = 범위, ⌘/Ctrl+A, ⌘/Ctrl+C/X/V, Del = 삭제, Esc',
       langLabel: '언어', rate: '♥ 평가하기', rateAsk: '도움이 되셨다면 평가를 남겨 주시겠어요?', support: '☕ 개발자 후원하기', errNoCfg: 'YouTube 구성(ytcfg)을 찾을 수 없습니다. 페이지를 새로고침하세요.', errListRead: '재생목록을 읽을 수 없습니다(비공개이거나 삭제되었거나 액세스 권한이 없을 수 있음).',
       errEditFailed: '재생목록 수정 실패: {0}', errCreate: '재생목록을 만들 수 없습니다.', errSafety: '안전 확인: 예상하지 못한 동영상 ID입니다.',
+      hide: '숨기기', bug: '버그 신고',
     },
     hi: {
       launcher: 'एक से ज़्यादा चुनें', loading: 'लोड हो रहा है… {0}', videos: '{0} वीडियो', hiddenNote: ' · YouTube ने {0} अनुपलब्ध वीडियो छिपाए हैं',
@@ -1205,6 +1230,7 @@
       deadPartial: '{0} हटाए गए; {1} अब भी प्लेलिस्ट में दिख रहे हैं। हो सकता है कि YouTube ने अनुरोध लागू न किया हो; कुछ देर बाद फिर कोशिश करें।', total: 'कुल {0}', keys: 'शॉर्टकट: ⇧ क्लिक = रेंज, ⌘/Ctrl+A, ⌘/Ctrl+C/X/V, Del = हटाएं, Esc',
       langLabel: 'भाषा', rate: '♥ रेटिंग दें', rateAsk: 'अगर यह उपयोगी लगा, तो क्या आप रेटिंग देंगे?', support: '☕ मेरा सहयोग करें', errNoCfg: 'YouTube का कॉन्फ़िगरेशन (ytcfg) नहीं मिला। पेज रीफ़्रेश करें।', errListRead: 'प्लेलिस्ट पढ़ी नहीं जा सकी (हो सकता है कि वह निजी हो, मिटा दी गई हो या उसका ऐक्सेस न हो)।',
       errEditFailed: 'प्लेलिस्ट में बदलाव नहीं हो सका: {0}', errCreate: 'प्लेलिस्ट नहीं बनाई जा सकी।', errSafety: 'सुरक्षा जांच: अनचाहा वीडियो आईडी।',
+      hide: 'छिपाएँ', bug: 'समस्या की रिपोर्ट करें',
     },
     id: {
       launcher: 'Pilih banyak', loading: 'Memuat… {0}', videos: '{0} video', hiddenNote: ' · {0} video yang tidak tersedia disembunyikan oleh YouTube',
@@ -1251,6 +1277,7 @@
       deadPartial: '{0} dikeluarkan; {1} masih muncul di playlist. YouTube mungkin belum menerapkan permintaan; coba lagi nanti.', total: 'total {0}', keys: 'Pintasan: ⇧ klik = rentang, ⌘/Ctrl+A, ⌘/Ctrl+C/X/V, Del = hapus, Esc',
       langLabel: 'Bahasa', rate: '♥ Beri nilai', rateAsk: 'Jika bermanfaat, maukah Anda memberi nilai?', support: '☕ Dukung saya', errNoCfg: 'Konfigurasi YouTube (ytcfg) tidak ditemukan. Segarkan halaman.', errListRead: 'Playlist tidak dapat dibaca (mungkin pribadi, dihapus, atau tidak dapat diakses).',
       errEditFailed: 'Gagal mengedit playlist: {0}', errCreate: 'Playlist tidak dapat dibuat.', errSafety: 'Pemeriksaan keamanan: ID video tidak terduga.',
+      hide: 'Sembunyikan', bug: 'Laporkan masalah',
     },
     vi: {
       launcher: 'Chọn nhiều', loading: 'Đang tải… {0}', videos: '{0} video', hiddenNote: ' · {0} video không xem được đang bị YouTube ẩn',
@@ -1297,6 +1324,55 @@
       deadPartial: 'Đã gỡ {0}; {1} vẫn xuất hiện trong danh sách phát. Có thể YouTube chưa áp dụng yêu cầu; hãy thử lại sau.', total: 'tổng {0}', keys: 'Phím tắt: ⇧ nhấp = khoảng, ⌘/Ctrl+A, ⌘/Ctrl+C/X/V, Del = xóa, Esc',
       langLabel: 'Ngôn ngữ', rate: '♥ Đánh giá', rateAsk: 'Nếu tiện ích hữu ích, bạn có thể để lại đánh giá không?', support: '☕ Ủng hộ tôi', errNoCfg: 'Không tìm thấy cấu hình YouTube (ytcfg). Hãy làm mới trang.', errListRead: 'Không thể đọc danh sách phát (có thể là riêng tư, đã bị xóa hoặc không truy cập được).',
       errEditFailed: 'Không chỉnh sửa được danh sách phát: {0}', errCreate: 'Không thể tạo danh sách phát.', errSafety: 'Kiểm tra an toàn: mã nhận dạng video không mong đợi.',
+      hide: 'Ẩn', bug: 'Báo lỗi',
+    },
+    zh_CN: {
+      launcher: '多选', loading: '正在加载… {0}', videos: '{0} 个视频', hiddenNote: ' · YouTube 隐藏了 {0} 个不可用的视频', search: '搜索标题或频道…', searchRe: '用 RegEx 搜索标题或频道…', regexOn: 'RegEx 搜索已开启（点击切换回普通搜索）',
+      regexOff: '用 RegEx（正则表达式）搜索', badRegex: '无效的 RegEx：{0}', selMatches: '选择匹配项', all: '全选', none: '取消选择', invert: '反选', dups: '选择重复项', sortPh: '排序播放列表…', sTitleAsc: '标题 A→Z',
+      sTitleDesc: '标题 Z→A', sChannel: '频道 A→Z', sDurAsc: '时长：从短到长', sDurDesc: '时长：从长到短', sReverse: '倒序', sShuffle: '随机排列', selected: '已选择 <b>{0}</b> 个 · {1}',
+      copyTo: '复制到…', moveTo: '移动到…', toTop: '移到顶部', toBottom: '移到底部', remove: '移除', clipCopy: '复制到剪贴板', clipCut: '剪切', paste: '粘贴', clipInfo: '剪贴板：{0} 个视频（{1}）· 来源：{2}',
+      clipEmpty: '剪贴板为空', modeCopy: '已复制', modeCut: '已剪切', close: '关闭', reload: '重新加载', refreshPage: '刷新页面', changedNote: '播放列表已更改。YouTube 页面可能仍显示旧版本。', notLoggedIn: '未登录 YouTube：只能查看和选择。',
+      notEditable: '此类列表（自动生成的合辑）无法编辑，只能复制。', likedNote: '从“赞过的视频”中移除可能会取消你对该视频的赞。', empty: '播放列表为空。', noMatch: '没有匹配的视频。', cancel: '取消', ok: '确定', confirm: '确认',
+      pickTarget: '选择目标播放列表', pickTargetMove: '选择要移动到的播放列表', loadingLists: '正在加载你的播放列表…', noLists: '未找到播放列表。请在下方粘贴 URL 或 ID。', pasteId: '播放列表 URL 或 ID', useId: '使用此项',
+      newList: '新建播放列表', newName: '新播放列表名称', privacy: '公开范围', pPrivate: '私享', pUnlisted: '不公开列出', pPublic: '公开', create: '创建并添加', watchLater: '稍后观看', badId: '不是有效的播放列表 URL 或 ID。',
+      confirmRemove: '要从此播放列表中移除 {0} 个视频吗？', confirmMove: '要将 {0} 个视频移动到“{1}”吗？（添加后会从这里移除。）', confirmSort: '将按“{0}”对整个播放列表排序。需要移动 {1} 次。是否继续？', nothingToDo: '已经是这个顺序，无需操作。',
+      working: '正在处理…', adding: '正在添加… {0}/{1}', removing: '正在移除… {0}/{1}', moving: '正在移动… {0}/{1}', verifying: '正在验证…', readingTarget: '正在读取目标播放列表…', creating: '正在创建播放列表…',
+      doneAdd: '已添加 {0} 个视频。', doneAddSkip: '已添加 {0} 个视频，{1} 个已存在。', doneMove: '已移动 {0} 个视频。', doneRemove: '已移除 {0} 个视频。', doneOrder: '排序完成（移动 {0} 次）。', orderMismatch: '无法验证顺序；请点击“重新加载”后重试。',
+      undo: '重新添加', undoNote: '重新添加的视频会放到播放列表末尾。', openList: '打开播放列表', copied: '已将 {0} 个视频复制到剪贴板。', cut: '已剪切 {0} 个视频。请在目标播放列表中点击“粘贴”。', pasteSame: '剪切的视频已在此播放列表中，未粘贴任何内容。',
+      pasted: '已粘贴 {0} 个视频。', pastedSkip: '已粘贴 {0} 个视频，{1} 个已存在。', error: '错误：{0}', needSetIds: '缺少此播放列表的条目 ID，无法排序。', menuSelectOnly: '仅选择此项', sameList: '来源和目标是同一个播放列表。',
+      byChannel: '按频道选择…', byDuration: '按时长选择…', dLt1: '1 分钟以内', d1to10: '1–10 分钟', d10to30: '10–30 分钟', d30to60: '30–60 分钟', dGt60: '1 小时及以上', dUnknown: '时长未知（直播 / 即将开始）',
+      dCustom: '自定义范围…', customTitle: '时长范围（分钟）', minLabel: '至少', maxLabel: '至多', maxHint: '留空 = 不限', selectBtn: '选择', badRange: '请输入有效范围：数字须大于或等于 0，且“至多”须大于“至少”。',
+      addedSel: '已将 {0} 个视频加入选择。', noneMatched: '没有可见的视频符合此条件。', menuChannel: '选择此频道的全部视频（{0}）', filterNote: '只会选择可见的（与搜索匹配的）视频。', findDead: '查找已删除/私享视频', scanHidden: '正在扫描隐藏的视频… {0}',
+      checkingDead: '正在验证视频… {0}/{1}', noHidden: 'YouTube 未在此播放列表中隐藏任何视频。', deadTitle: '已删除和私享的视频', deadSummary: 'YouTube 在此播放列表中隐藏了 {0} 个视频。确认已删除：{1} · 确认私享：{2}。',
+      deadRestricted: '{0} 个视频仍然在线，但在你所在的地区或账号下不可用；这些视频不会被改动。', deadUnknown: '{0} 个视频无法验证；这些视频不会被改动。', deadNone: '没有可移除的已确认删除/私享视频。', deadDeleted: '已删除', deadPrivate: '私享',
+      deadIncDeleted: '移除已删除的（{0}）', deadIncPrivate: '移除私享的（{0}）', deadRemove: '移除所选项', deadNoUndo: '这些视频本来就无法观看；此操作无法撤消。', deadLogin: '要移除它们，请登录 YouTube，并且你必须是此播放列表的所有者。',
+      deadDone: '已移除并验证 {0} 个已删除/私享视频。', deadPartial: '已移除 {0} 个；{1} 个仍显示在播放列表中。YouTube 可能尚未处理该请求，请稍后重试。', total: '共 {0}', keys: '快捷键：⇧ 点击 = 选择范围，⌘/Ctrl+A，⌘/Ctrl+C/X/V，Del = 移除，Esc',
+      langLabel: '语言', rate: '♥ 评分', rateAsk: '如果它对你有帮助，愿意留个评分吗？', support: '☕ 支持我', errNoCfg: '未找到 YouTube 配置（ytcfg）。请刷新页面。', errListRead: '无法读取播放列表（可能是私享、已删除或无法访问）。',
+      errEditFailed: '编辑播放列表失败：{0}', errCreate: '无法创建播放列表。', errSafety: '安全检查：意外的视频 ID。', hide: '隐藏', bug: '报告问题',
+    },
+    zh_TW: {
+      launcher: '多重選取', loading: '載入中… {0}', videos: '{0} 部影片', hiddenNote: ' · YouTube 隱藏了 {0} 部無法觀看的影片', search: '搜尋標題或頻道…', searchRe: '以 RegEx 搜尋標題或頻道…', regexOn: 'RegEx 搜尋已開啟（按一下即可改回一般搜尋）',
+      regexOff: '以 RegEx（規則運算式）搜尋', badRegex: '無效的 RegEx：{0}', selMatches: '選取相符項目', all: '全選', none: '取消選取', invert: '反向選取', dups: '選取重複項目', sortPh: '排序播放清單…',
+      sTitleAsc: '標題 A→Z', sTitleDesc: '標題 Z→A', sChannel: '頻道 A→Z', sDurAsc: '長度：由短到長', sDurDesc: '長度：由長到短', sReverse: '反轉順序', sShuffle: '隨機排列', selected: '已選取 <b>{0}</b> 部 · {1}',
+      copyTo: '複製到…', moveTo: '移動到…', toTop: '移到頂端', toBottom: '移到底端', remove: '移除', clipCopy: '複製到剪貼簿', clipCut: '剪下', paste: '貼上', clipInfo: '剪貼簿：{0} 部影片（{1}）· 來源：{2}',
+      clipEmpty: '剪貼簿是空的', modeCopy: '已複製', modeCut: '已剪下', close: '關閉', reload: '重新載入', refreshPage: '重新整理頁面', changedNote: '播放清單已變更。YouTube 頁面可能仍顯示舊版本。', notLoggedIn: '尚未登入 YouTube：只能檢視和選取。',
+      notEditable: '這類清單（自動產生的合輯）無法編輯，只能複製。', likedNote: '從「喜歡的影片」中移除，可能會取消你對該影片的「喜歡」。', empty: '播放清單是空的。', noMatch: '沒有相符的影片。', cancel: '取消', ok: '確定', confirm: '確認',
+      pickTarget: '選擇目標播放清單', pickTargetMove: '選擇要移動到的播放清單', loadingLists: '正在載入你的播放清單…', noLists: '找不到播放清單。請在下方貼上網址或 ID。', pasteId: '播放清單網址或 ID', useId: '使用這個',
+      newList: '建立新的播放清單', newName: '新播放清單名稱', privacy: '瀏覽權限', pPrivate: '私人', pUnlisted: '不公開', pPublic: '公開', create: '建立並新增', watchLater: '稍後觀看', badId: '不是有效的播放清單網址或 ID。',
+      confirmRemove: '要從這個播放清單移除 {0} 部影片嗎？', confirmMove: '要將 {0} 部影片移動到「{1}」嗎？（新增後會從這裡移除。）', confirmSort: '整個播放清單將依「{0}」排序。需要移動 {1} 次。要繼續嗎？', nothingToDo: '已經是這個順序，不需要變更。',
+      working: '處理中…', adding: '新增中… {0}/{1}', removing: '移除中… {0}/{1}', moving: '移動中… {0}/{1}', verifying: '驗證中…', readingTarget: '正在讀取目標播放清單…', creating: '正在建立播放清單…',
+      doneAdd: '已新增 {0} 部影片。', doneAddSkip: '已新增 {0} 部影片，{1} 部原本就在清單中。', doneMove: '已移動 {0} 部影片。', doneRemove: '已移除 {0} 部影片。', doneOrder: '排序完成（移動 {0} 次）。', orderMismatch: '無法驗證順序；請按「重新載入」後再試一次。',
+      undo: '重新新增', undoNote: '重新新增的影片會放在播放清單最後。', openList: '開啟播放清單', copied: '已將 {0} 部影片複製到剪貼簿。', cut: '已剪下 {0} 部影片。請在目標播放清單中按「貼上」。', pasteSame: '剪下的影片已在這個播放清單中，未貼上任何內容。',
+      pasted: '已貼上 {0} 部影片。', pastedSkip: '已貼上 {0} 部影片，{1} 部原本就在清單中。', error: '錯誤：{0}', needSetIds: '缺少這個播放清單的項目 ID，無法排序。', menuSelectOnly: '只選取這一項', sameList: '來源和目標是同一個播放清單。',
+      byChannel: '依頻道選取…', byDuration: '依長度選取…', dLt1: '不到 1 分鐘', d1to10: '1–10 分鐘', d10to30: '10–30 分鐘', d30to60: '30–60 分鐘', dGt60: '1 小時以上', dUnknown: '長度不明（直播 / 即將推出）',
+      dCustom: '自訂範圍…', customTitle: '長度範圍（分鐘）', minLabel: '至少', maxLabel: '至多', maxHint: '空白 = 無上限', selectBtn: '選取', badRange: '請輸入有效的範圍：數字必須大於或等於 0，且「至多」必須大於「至少」。',
+      addedSel: '已將 {0} 部影片加入選取。', noneMatched: '沒有可見的影片符合這個條件。', menuChannel: '選取這個頻道的所有影片（{0}）', filterNote: '只會選取可見（符合搜尋）的影片。', findDead: '尋找已刪除/私人影片', scanHidden: '正在掃描隱藏的影片… {0}',
+      checkingDead: '正在驗證影片… {0}/{1}', noHidden: 'YouTube 沒有在這個播放清單中隱藏任何影片。', deadTitle: '已刪除和私人影片', deadSummary: 'YouTube 在這個播放清單中隱藏了 {0} 部影片。確認已刪除：{1} · 確認為私人：{2}。',
+      deadRestricted: '{0} 部影片仍在線上，但在你的地區或帳戶中無法觀看；這些影片不會被變更。', deadUnknown: '{0} 部影片無法驗證；這些影片不會被變更。', deadNone: '沒有可移除的已確認刪除/私人影片。', deadDeleted: '已刪除', deadPrivate: '私人',
+      deadIncDeleted: '移除已刪除的（{0}）', deadIncPrivate: '移除私人的（{0}）', deadRemove: '移除所選項目', deadNoUndo: '這些影片本來就無法觀看；這項操作無法復原。', deadLogin: '如要移除，請登入 YouTube，且你必須是這個播放清單的擁有者。',
+      deadDone: '已移除並驗證 {0} 部已刪除/私人影片。', deadPartial: '已移除 {0} 部；仍有 {1} 部顯示在播放清單中。YouTube 可能尚未套用這項要求，請稍後再試。', total: '共 {0}', keys: '快速鍵：⇧ 按一下 = 選取範圍，⌘/Ctrl+A，⌘/Ctrl+C/X/V，Del = 移除，Esc',
+      langLabel: '語言', rate: '♥ 評分', rateAsk: '如果這個擴充功能對你有幫助，願意留下評分嗎？', support: '☕ 支持我', errNoCfg: '找不到 YouTube 設定（ytcfg）。請重新整理頁面。', errListRead: '無法讀取播放清單（可能是私人、已刪除或無法存取）。',
+      errEditFailed: '編輯播放清單失敗：{0}', errCreate: '無法建立播放清單。', errSafety: '安全檢查：非預期的影片 ID。', hide: '隱藏', bug: '回報問題',
     },
   };
 
@@ -1327,6 +1403,7 @@
       errNoCfg: 'No se encontró la configuración de YouTube (ytcfg). Actualiza la página.',
       errListRead: 'No se pudo leer la lista (puede ser privada, estar eliminada o no tener acceso).',
       errCreate: 'No se pudo crear la lista.',
+      bug: 'Reportar un error',
     });
   })();
 
@@ -1337,7 +1414,7 @@
     es: 'Español (España)', es_419: 'Español (Latinoamérica)', fr: 'Français', id: 'Indonesia', it: 'Italiano',
     lv: 'Latviešu', lt: 'Lietuvių', nl: 'Nederlands', no: 'Norsk', pl: 'Polski',
     pt_BR: 'Português (Brasil)', pt_PT: 'Português (Portugal)', sk: 'Slovenčina', sl: 'Slovenščina', fi: 'Suomi',
-    sv: 'Svenska', vi: 'Tiếng Việt', ru: 'Русский', uk: 'Українська', hi: 'हिन्दी', ja: '日本語', ko: '한국어',
+    sv: 'Svenska', vi: 'Tiếng Việt', ru: 'Русский', uk: 'Українська', hi: 'हिन्दी', ja: '日本語', ko: '한국어', zh_CN: '简体中文', zh_TW: '繁體中文',
   };
 
   /** BCP 47 dil etiketini ("pt-PT", "es-419", "nb-NO") desteklenen bir koda çevirir; bilinmeyen → 'en'. */
@@ -1349,6 +1426,7 @@
     if (base === 'pt') code = rest.indexOf('pt') !== -1 ? 'pt_PT' : 'pt_BR';
     else if (base === 'es') code = (!rest.length || rest.indexOf('es') !== -1) ? 'es' : 'es_419';
     else if (base === 'nb' || base === 'nn') code = 'no';
+    else if (base === 'zh') code = rest.indexOf('hans') !== -1 ? 'zh_CN' : (rest.some((r) => r === 'hant' || r === 'tw' || r === 'hk' || r === 'mo') ? 'zh_TW' : 'zh_CN');
     return Object.prototype.hasOwnProperty.call(STR, code) ? code : 'en';
   }
 

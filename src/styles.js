@@ -19,11 +19,14 @@
 button, input, select { font: inherit; color: inherit; }
 .launcher {
   position: fixed; left: 24px; bottom: 120px; z-index: 2147483000;
-  display: flex; align-items: center; gap: 10px; padding: 14px 24px; border: 0; border-radius: 28px;
-  background: var(--fg); color: var(--bg); font-size: 16px; font-weight: 600; cursor: pointer; box-shadow: var(--shadow);
+  display: flex; align-items: stretch; border-radius: 28px; overflow: hidden;
+  background: var(--fg); color: var(--bg); font-size: 16px; font-weight: 600; box-shadow: var(--shadow);
 }
-.launcher:hover { opacity: .9; }
 .launcher[hidden] { display: none; }
+.launcher button { border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.launcher .lmain { display: flex; align-items: center; padding: 14px 16px 14px 24px; }
+.launcher .lhide { width: 44px; font-size: 14px; border-left: 1px solid color-mix(in srgb, var(--bg) 25%, transparent); }
+.launcher button:hover { background: color-mix(in srgb, var(--bg) 12%, transparent); }
 .panel {
   position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100vw); z-index: 2147483001;
   display: flex; flex-direction: column; background: var(--bg); border-left: 1px solid var(--line);

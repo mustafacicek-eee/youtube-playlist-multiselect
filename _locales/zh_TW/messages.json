@@ -1,0 +1,17 @@
+{
+  "extName": {
+    "message": "YouTube™ 播放清單多重選取"
+  },
+  "extShortName": {
+    "message": "PL Multiselect"
+  },
+  "extDesc": {
+    "message": "在 YouTube 播放清單中多重選取影片：複製、移動、移除、排序、尋找重複項目。不追蹤；只與 youtube.com 通訊。"
+  },
+  "popupHint": {
+    "message": "在 YouTube 上開啟播放清單，然後按一下左下角的「☑ 多重選取」按鈕。"
+  },
+  "popupOpen": {
+    "message": "開啟我的播放清單"
+  }
+}

@@ -99,7 +99,11 @@
   const shadow = host.attachShadow({ mode: 'open' });
   shadow.appendChild(h('style', { text: M.css }));
 
-  const launcher = h('button', { class: 'launcher', hidden: true, title: 'Playlist Multiselect', onclick: () => openPanel() }, '☑ ', t('launcher'));
+  // Başlatıcı: solda paneli açan düğme, sağda onu bu sekmede gizleyen çarpı (sayfa yenilenince geri gelir; hiçbir şey kaydedilmez).
+  let launcherDismissed = false;
+  const launcherMain = h('button', { class: 'lmain', type: 'button', title: 'Playlist Multiselect', onclick: () => openPanel() }, '☑ ', t('launcher'));
+  const launcherHide = h('button', { class: 'lhide', type: 'button', title: t('hide'), 'aria-label': t('hide'), onclick: () => { launcherDismissed = true; updateLauncher(); } }, '✕');
+  const launcher = h('div', { class: 'launcher', hidden: true }, launcherMain, launcherHide);
   const elTitle = h('h2');
   const elSub = h('div', { class: 'sub' });
   const elSearch = h('input', { class: 'search', type: 'text', placeholder: t('search') });
@@ -149,6 +153,9 @@
   // ---------- Değerlendirme bağlantısı (Firefox → AMO, diğerleri → Chrome Web Store) ----------
   // Sayaç youtube.com localStorage'ında tutulur; RATE_AFTER başarılı işlemden sonra istek bir kez gösterilir, bir daha gösterilmez.
   const IS_FIREFOX = /\bFirefox\//.test(navigator.userAgent);
+  // Menüdeki kısayol ipuçları: Apple sistemlerinde ⌘, diğerlerinde Ctrl+ (kısayollar zaten ikisini de kabul eder).
+  const IS_MAC = /^Mac|iPhone|iPad/.test(navigator.platform || '');
+  const kbd = (k) => (IS_MAC ? '⌘' : 'Ctrl+') + k;
   const RATE_URL = IS_FIREFOX
     ? 'https://addons.mozilla.org/firefox/addon/playlist-multiselect-youtube/'
     : 'https://chromewebstore.google.com/detail/playlist-multiselect-for/agfihjpibpbhipecedomcfcebeieonad';
@@ -170,6 +177,11 @@
 
   // İsteğe bağlı destek bağlantısı (GitHub Sponsors); diğer künye bağlantılarıyla aynı görünümde.
   const elSupport = h('a', { href: 'https://github.com/sponsors/mustafacicek-eee', target: '_blank', rel: 'noopener noreferrer', title: 'GitHub Sponsors', text: t('support') });
+  // Hata bildirme: Chrome'da mağazanın destek alanı; Firefox'ta (AMO'da yerleşik destek alanı yok) GitHub Issues.
+  const BUG_URL = IS_FIREFOX
+    ? 'https://github.com/mustafacicek-eee/youtube-playlist-multiselect/issues'
+    : 'https://chromewebstore.google.com/detail/playlist-multiselect-for/agfihjpibpbhipecedomcfcebeieonad/support';
+  const elBug = h('a', { href: BUG_URL, target: '_blank', rel: 'noopener noreferrer', title: IS_FIREFOX ? 'GitHub Issues' : 'Chrome Web Store', text: t('bug') });
   const panel = h('div', { class: 'panel', hidden: true, tabIndex: -1, role: 'dialog', 'aria-label': 'Playlist Multiselect' },
     h('div', { class: 'head' },
       h('div', { class: 'ttl' }, elTitle, elSub),
@@ -192,7 +204,9 @@
         ' · ',
         elSupport,
         RATE_URL && ' · ',
-        elRate)),
+        elRate,
+        ' · ',
+        elBug)),
     elToast);
 
   shadow.appendChild(launcher);
@@ -214,7 +228,9 @@
   syncRegexUI();
   /** Kurulumda bir kez yazılan sabit etiketleri seçili dile göre yeniden yazar. */
   function relabel() {
-    launcher.textContent = '☑ ' + t('launcher');
+    launcherMain.textContent = '☑ ' + t('launcher');
+    launcherHide.title = t('hide');
+    launcherHide.setAttribute('aria-label', t('hide'));
     syncRegexUI();
     elSort.title = t('sortPh');
     for (const o of elSort.options) if (SORT_LABEL[o.value] != null) o.textContent = t(SORT_LABEL[o.value]);
@@ -228,6 +244,7 @@
     elKeys.textContent = t('keys');
     elSupport.textContent = t('support');
     if (elRate) elRate.textContent = t('rate');
+    elBug.textContent = t('bug');
     elReloadBtn.title = t('reload');
     elCloseBtn.title = t('close');
     elToastClose.title = t('close');
@@ -277,9 +294,9 @@
   function updateLauncher() {
     mount();
     const id = currentListId();
-    const eligible = !!id && (location.pathname === '/playlist' || location.pathname === '/watch');
+    const eligible = !!id && location.pathname === '/playlist'; // video izleme sayfasında (/watch) gösterilmez
     if (S.open && id !== S.playlistId) { closePanel(); S.items = []; S.selected.clear(); }
-    launcher.hidden = !eligible || S.open;
+    launcher.hidden = !eligible || S.open || launcherDismissed;
   }
 
   // ---------- Yükleme ----------
@@ -600,9 +617,9 @@
       mi(t('toTop'), () => doMoveSelection('top'), !has || !edit),
       mi(t('toBottom'), () => doMoveSelection('bottom'), !has || !edit),
       h('hr'),
-      mi(t('clipCopy'), () => doClip('copy'), !has, '⌘C'),
-      mi(t('clipCut'), () => doClip('cut'), !has || !edit, '⌘X'),
-      mi(t('paste'), doPaste, !clip.get() || !api.isLoggedIn(), '⌘V'),
+      mi(t('clipCopy'), () => doClip('copy'), !has, kbd('C')),
+      mi(t('clipCut'), () => doClip('cut'), !has || !edit, kbd('X')),
+      mi(t('paste'), doPaste, !clip.get() || !api.isLoggedIn(), kbd('V')),
       h('hr'),
       mi(t('remove'), doRemove, !has || !edit, 'Del'));
     panel.appendChild(menuEl);
@@ -626,7 +643,10 @@
       return closePanel();
     }
     if (inField || modalOpen || S.busy) return;
-    const k = e.key.toLowerCase();
+    let k = e.key.toLowerCase();
+    // Latin dışı klavye düzenlerinde (Kiril vb.) Ctrl+C gibi tuşlarda key harfi farklı gelir; tuşun fiziksel konumuna (code) düşülür.
+    // Latin harfleri (ö, ç, ş…) dönüştürülmez; böylece Türkçe gibi düzenlerde istenmeyen kısayol tetiklenmez.
+    if (mod && !/^\p{Script=Latin}$/u.test(k) && /^Key[A-Z]$/.test(e.code || '')) k = e.code.slice(3).toLowerCase();
     if (mod && k === 'a') { e.preventDefault(); selectVisible(false); return; }
     if (mod && k === 'c') { e.preventDefault(); if (S.selected.size) doClip('copy'); return; }
     if (mod && k === 'x') { e.preventDefault(); if (S.selected.size && canEdit()) doClip('cut'); return; }

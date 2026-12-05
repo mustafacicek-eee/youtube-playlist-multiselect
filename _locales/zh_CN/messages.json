@@ -1,0 +1,17 @@
+{
+  "extName": {
+    "message": "YouTube™ 播放列表多选"
+  },
+  "extShortName": {
+    "message": "PL Multiselect"
+  },
+  "extDesc": {
+    "message": "在 YouTube 播放列表中多选视频：复制、移动、移除、排序、查找重复项。无跟踪；只与 youtube.com 通信。"
+  },
+  "popupHint": {
+    "message": "在 YouTube 上打开一个播放列表，然后点击左下角的“☑ 多选”按钮。"
+  },
+  "popupOpen": {
+    "message": "打开我的播放列表"
+  }
+}
