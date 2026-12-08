@@ -86,13 +86,8 @@
   const isLiked = (id) => id === 'LL';
   const canReorder = () => canEdit() && !isLiked(S.playlistId);
 
-  // ---------- Pano (localStorage; yalnızca bu tarayıcıda, youtube.com kökeninde) ----------
-  const CLIP_KEY = 'msx.clipboard.v1';
-  const clip = {
-    get() { try { const v = JSON.parse(localStorage.getItem(CLIP_KEY) || 'null'); return v && Array.isArray(v.items) ? v : null; } catch (_) { return null; } },
-    set(v) { try { localStorage.setItem(CLIP_KEY, JSON.stringify(v)); } catch (_) { /* yok say */ } },
-    clear() { try { localStorage.removeItem(CLIP_KEY); } catch (_) { /* yok say */ } },
-  };
+  // Pano özelliği 1.3.3'te kaldırıldı; önceki sürümlerden kalan pano verisi silinir (anahtar yoksa hiçbir şey olmaz).
+  try { localStorage.removeItem('msx.clipboard.v1'); } catch (_) { /* yok say */ }
 
   // ---------- İskelet ----------
   const host = h('div', { id: 'msx-host' });
@@ -121,11 +116,10 @@
   const elList = h('div', { class: 'list', role: 'listbox', 'aria-multiselectable': 'true' });
   const elInfo = h('span');
   const elKeys = h('span', { class: 'kbd', text: t('keys') });
-  const elClipInfo = h('span');
   const btn = (label, onclick, cls) => h('button', { class: 'btn' + (cls ? ' ' + cls : ''), onclick }, label);
   const B = {
-    selMatches: btn(t('selMatches'), () => selectVisible(true)),
-    all: btn(t('all'), () => selectVisible(false)),
+    selMatches: btn(t('selMatches'), toggleMatches),
+    all: btn(t('all'), () => selectVisible()),
     none: btn(t('none'), () => setSelection([])),
     invert: btn(t('invert'), invertSelection),
     dups: btn(t('dups'), selectDuplicates),
@@ -135,9 +129,6 @@
     toTop: btn(t('toTop'), () => doMoveSelection('top')),
     toBottom: btn(t('toBottom'), () => doMoveSelection('bottom')),
     remove: btn(t('remove'), doRemove, 'danger'),
-    clipCopy: btn(t('clipCopy'), () => doClip('copy')),
-    clipCut: btn(t('clipCut'), () => doClip('cut')),
-    paste: btn(t('paste'), doPaste),
   };
   const elToastText = h('span');
   const elToastBtns = h('div');
@@ -153,9 +144,6 @@
   // ---------- Değerlendirme bağlantısı (Firefox → AMO, diğerleri → Chrome Web Store) ----------
   // Sayaç youtube.com localStorage'ında tutulur; RATE_AFTER başarılı işlemden sonra istek bir kez gösterilir, bir daha gösterilmez.
   const IS_FIREFOX = /\bFirefox\//.test(navigator.userAgent);
-  // Menüdeki kısayol ipuçları: Apple sistemlerinde ⌘, diğerlerinde Ctrl+ (kısayollar zaten ikisini de kabul eder).
-  const IS_MAC = /^Mac|iPhone|iPad/.test(navigator.platform || '');
-  const kbd = (k) => (IS_MAC ? '⌘' : 'Ctrl+') + k;
   const RATE_URL = IS_FIREFOX
     ? 'https://addons.mozilla.org/firefox/addon/playlist-multiselect-youtube/'
     : 'https://chromewebstore.google.com/detail/playlist-multiselect-for/agfihjpibpbhipecedomcfcebeieonad';
@@ -194,8 +182,6 @@
     h('div', { class: 'foot' },
       h('div', { class: 'info' }, elInfo, elKeys),
       h('div', { class: 'row2' }, B.copyTo, B.moveTo, B.toTop, B.toBottom, B.remove),
-      h('div', { class: 'row2' }, B.clipCopy, B.clipCut, B.paste),
-      h('div', { class: 'info' }, elClipInfo),
       h('div', { class: 'credit' },
         'Mustafa Çiçek · ',
         h('a', { href: 'https://www.linkedin.com/in/mustafacicek-eee/', target: '_blank', rel: 'noopener noreferrer', text: 'LinkedIn' }),
@@ -405,6 +391,7 @@
     if (nm) nm.hidden = !!S.visible.length || !S.items.length;
     syncFilterMsg();
     rebuildChannelOptions();
+    updateFooter();
   }
 
   /** Geçersiz RegEx'i arama kutusunda ve "eşleşme yok" satırında gösterir. */
@@ -455,9 +442,21 @@
 
   function updateFooter() {
     const sel = selectedItems();
-    const dur = sel.reduce((a, it) => a + (it.duration || 0), 0);
     clear(elInfo);
-    rich(t('selected', sel.length, core.formatDuration(dur))).forEach((n) => elInfo.appendChild(typeof n === 'string' ? document.createTextNode(n) : n));
+    if (sel.length) {
+      // Seçili süre / listenin toplam süresi (başlıktaki toplamla aynı hesap)
+      const dur = sel.reduce((a, it) => a + (it.duration || 0), 0);
+      const total = S.items.reduce((a, it) => a + (it.duration || 0), 0);
+      rich(t('selected', sel.length, core.formatDuration(dur) + ' / ' + core.formatDuration(total))).forEach((n) => elInfo.appendChild(typeof n === 'string' ? document.createTextNode(n) : n));
+    } else {
+      elInfo.textContent = t('selHint');
+    }
+    // "Eşleşenleri seç" görünenlerin hepsi zaten seçiliyse "seçimi kaldır"a döner.
+    B.selMatches.textContent = allVisibleSelected() ? t('deselMatches') : t('selMatches');
+    // "Tekrarları seç" yalnızca listede tekrar eden video varsa, sayısıyla görünür.
+    const nDups = core.findDuplicateKeys(S.items, keyOf).length;
+    B.dups.hidden = !nDups;
+    B.dups.textContent = nDups ? t('dups') + ' (' + nDups + ')' : t('dups');
     const has = sel.length > 0;
     const busy = S.busy;
     const edit = canEdit();
@@ -467,23 +466,26 @@
     B.toTop.disabled = busy || !has || !canReorder();
     B.toBottom.disabled = busy || !has || !canReorder();
     B.remove.disabled = busy || !has || !edit;
-    B.clipCopy.disabled = busy || !has;
-    B.clipCut.disabled = busy || !has || !edit;
-    const c = clip.get();
-    B.paste.disabled = busy || !c || !logged || isMix(S.playlistId) || isLiked(S.playlistId);
     elSort.disabled = busy || !canReorder() || S.items.length < 2;
     B.findDead.disabled = busy || !S.playlistId || isMix(S.playlistId) || isLiked(S.playlistId);
     elChannel.disabled = busy || !S.visible.length;
     elDuration.disabled = busy || !S.visible.length;
-    elClipInfo.textContent = c ? t('clipInfo', c.items.length, c.mode === 'cut' ? t('modeCut') : t('modeCopy'), c.sourceTitle || c.sourceId) : t('clipEmpty');
   }
 
   // ---------- Seçim ----------
   function setSelection(keys) { S.selected = new Set(keys); refreshSelectionUI(); }
   function toggle(k) { if (S.selected.has(k)) S.selected.delete(k); else S.selected.add(k); }
-  function selectVisible(add) {
-    if (add) S.visible.forEach((k) => S.selected.add(k));
-    else S.selected = new Set(S.visible);
+  function selectVisible() {
+    S.selected = new Set(S.visible);
+    refreshSelectionUI();
+  }
+  function allVisibleSelected() {
+    return S.visible.length > 0 && S.visible.every((k) => S.selected.has(k));
+  }
+  /** Görünen (aramaya uyan) videoları seçime ekler; hepsi zaten seçiliyse yalnızca onların seçimini kaldırır. */
+  function toggleMatches() {
+    if (allVisibleSelected()) S.visible.forEach((k) => S.selected.delete(k));
+    else S.visible.forEach((k) => S.selected.add(k));
     refreshSelectionUI();
   }
   function invertSelection() {
@@ -617,10 +619,6 @@
       mi(t('toTop'), () => doMoveSelection('top'), !has || !edit),
       mi(t('toBottom'), () => doMoveSelection('bottom'), !has || !edit),
       h('hr'),
-      mi(t('clipCopy'), () => doClip('copy'), !has, kbd('C')),
-      mi(t('clipCut'), () => doClip('cut'), !has || !edit, kbd('X')),
-      mi(t('paste'), doPaste, !clip.get() || !api.isLoggedIn(), kbd('V')),
-      h('hr'),
       mi(t('remove'), doRemove, !has || !edit, 'Del'));
     panel.appendChild(menuEl);
     const r = menuEl.getBoundingClientRect();
@@ -647,10 +645,7 @@
     // Latin dışı klavye düzenlerinde (Kiril vb.) Ctrl+C gibi tuşlarda key harfi farklı gelir; tuşun fiziksel konumuna (code) düşülür.
     // Latin harfleri (ö, ç, ş…) dönüştürülmez; böylece Türkçe gibi düzenlerde istenmeyen kısayol tetiklenmez.
     if (mod && !/^\p{Script=Latin}$/u.test(k) && /^Key[A-Z]$/.test(e.code || '')) k = e.code.slice(3).toLowerCase();
-    if (mod && k === 'a') { e.preventDefault(); selectVisible(false); return; }
-    if (mod && k === 'c') { e.preventDefault(); if (S.selected.size) doClip('copy'); return; }
-    if (mod && k === 'x') { e.preventDefault(); if (S.selected.size && canEdit()) doClip('cut'); return; }
-    if (mod && k === 'v') { e.preventDefault(); if (clip.get()) doPaste(); return; }
+    if (mod && k === 'a') { e.preventDefault(); selectVisible(); return; }
     if ((e.key === 'Delete' || e.key === 'Backspace') && S.selected.size && canEdit()) { e.preventDefault(); doRemove(); return; }
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
@@ -918,38 +913,6 @@
     if (n != null) doneToast(t('doneOrder', n));
   }
 
-  function doClip(mode) {
-    const items = selectedItems();
-    if (!items.length) return;
-    clip.set({
-      mode, sourceId: S.playlistId, sourceTitle: S.title, at: Date.now(),
-      items: items.map((x) => ({ videoId: x.videoId, setVideoId: x.setVideoId, title: x.title })),
-    });
-    updateFooter();
-    toast(mode === 'cut' ? t('cut', items.length) : t('copied', items.length));
-  }
-
-  async function doPaste() {
-    const c = clip.get();
-    if (!c || S.busy || !api.isLoggedIn() || isMix(S.playlistId) || isLiked(S.playlistId)) return;
-    if (c.mode === 'cut' && c.sourceId === S.playlistId) { toast(t('pasteSame')); return; }
-    const here = new Set(S.items.map((x) => x.videoId));
-    const unique = Array.from(new Set(c.items.map((x) => x.videoId)));
-    const toAdd = unique.filter((v) => !here.has(v));
-    let done = false;
-    await runTask(async () => {
-      if (toAdd.length) await api.addVideos(S.playlistId, toAdd, (d, n) => progress(t('adding', d, n), d, n));
-      if (c.mode === 'cut') {
-        await api.removeItems(c.sourceId, c.items, (d, n) => progress(t('removing', d, n), d, n));
-        clip.clear();
-      }
-      done = true;
-      progress(t('verifying'), 0, 0);
-      await reloadAfterChange();
-    });
-    if (done) doneToast(toAdd.length === unique.length ? t('pasted', toAdd.length) : t('pastedSkip', toAdd.length, unique.length - toAdd.length));
-  }
-
   // ---------- Silinmiş / özel videolar ----------
   function deadModal(res) {
     const del = res.dead.filter((d) => d.kind === 'deleted');
@@ -1026,7 +989,6 @@
   window.addEventListener('popstate', onNav);
   setInterval(onNav, 1000);
   new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['dark'] });
-  window.addEventListener('storage', (e) => { if (e.key === CLIP_KEY) updateFooter(); });
 
   function init() { mount(); syncTheme(); onNav(); }
   if (document.body) init(); else document.addEventListener('DOMContentLoaded', init, { once: true });

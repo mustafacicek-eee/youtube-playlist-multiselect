@@ -28,7 +28,7 @@ Developers can also clone the repository and load it the same way: `git clone ht
 
 ## Features
 - Click to select, **Shift+click** for a range, `⌘/Ctrl+A` for all; navigate with ↑/↓ and Space
-- Search titles/channels and **Select matches**; **Invert**; **Select duplicates** (all but the first)
+- Search titles/channels and **Select matches** (click again to deselect them); **Invert**; **Select duplicates** (all but the first; shown only when the playlist has duplicates)
 - **Select by channel:** a dropdown lists channels by video count (most first); right-click → "Select all from this channel"
 - **Select by duration:** under 1 min, 1–10 min, 10–30 min, 30–60 min, 1 hour and over, unknown duration (live/upcoming), or a **custom range** in minutes (comma or dot for decimals; empty upper bound = no limit). Ranges include the lower bound and exclude the upper bound; presets do not overlap.
 - Channel and duration selections **add to** the current selection and apply only to visible (search-matching) videos.
@@ -37,7 +37,7 @@ Developers can also clone the repository and load it the same way: `git clone ht
 - **To top / To bottom:** moves the selection while keeping its order (with the fewest possible moves)
 - **Sort playlist:** by title, channel, duration, reverse, shuffle. The result is re-read from the server and verified afterwards.
 - **Remove** (with confirmation) and **Re-add** (re-added videos go to the end)
-- Clipboard: `⌘/Ctrl+C` copy, `⌘/Ctrl+X` cut, switch playlists, `⌘/Ctrl+V` paste (works across tabs)
+- The footer shows how many videos are selected and their total duration next to the playlist's total duration
 - Context menu, light/dark theme
 - Panel footer: an optional **Support me** link (GitHub Sponsors), a **Rate** link to the store page and a **Report a bug** link (the Chrome Web Store support page on Chrome, GitHub issues on Firefox). After 5 successful bulk actions a rating request is shown once, and never again.
 - Interface in 31 languages: Catalan, Chinese (Simplified and Traditional), Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Latvian, Lithuanian, Norwegian, Polish, Portuguese (Brazil and Portugal), Russian, Slovak, Slovenian, Spanish (Spain and Latin America), Swedish, Turkish, Ukrainian and Vietnamese. Switch with the language menu in the panel header (your choice is remembered; by default it follows YouTube's language). English and Turkish are written by the developer; the other translations have not been reviewed by native speakers, so corrections are welcome via [issues](https://github.com/mustafacicek-eee/youtube-playlist-multiselect/issues).
@@ -47,14 +47,14 @@ Full privacy policy: [PRIVACY.md](PRIVACY.md)
 
 - The `permissions` field is empty: the extension requests no Chrome permissions and runs only on `https://www.youtube.com/*`.
 - All requests go to the `youtube.com/youtubei/v1/...` endpoints that YouTube's own web client uses, with your existing session. No data is sent to third parties and there is no analytics.
-- Clipboard data, your language choice, the search mode and the one-time rating prompt counter are stored only in the browser's `youtube.com` localStorage (`msx.clipboard.v1`, `msx.lang.v1`, `msx.regex.v1`, `msx.rate.v1`).
+- Your language choice, the search mode and the one-time rating prompt counter are stored only in the browser's `youtube.com` localStorage (`msx.lang.v1`, `msx.regex.v1`, `msx.rate.v1`). Clipboard data saved by versions before 1.3.3 (`msx.clipboard.v1`) is deleted automatically.
 
 ## Verification status (2026-09-24)
 **Tested live on a signed-in account, using temporary private test playlists:**
 - Reading playlists (signed in), fetching your playlists (`get_add_to_playlist`), SAPISIDHASH authorization
 - Creating playlists, adding, removing, re-adding, copying (skipping duplicates), moving
 - Sorting: move before/after, batches of 20; a 236-video title sort from the UI (210 moves, ~15 s) was verified on the server
-- UI: panel, Shift range selection, channel/duration selection (counts matched exactly), move to bottom, Delete to remove + Re-add, Copy… dialog, ⌘C/⌘V between playlists, detecting YouTube's in-app navigation, Trusted Types (0 violations)
+- UI: panel, Shift range selection, channel/duration selection (counts matched exactly), move to bottom, Delete to remove + Re-add, Copy… dialog, detecting YouTube's in-app navigation, Trusted Types (0 violations)
 - Hidden video detection in both formats: someone else's playlist (982 videos: 8 deleted, 2 private, 35 region-restricted) and your own playlist (a region-restricted video was correctly kept)
 
 **Not verified:**
@@ -65,7 +65,7 @@ Full privacy policy: [PRIVACY.md](PRIVACY.md)
 ## Limitations
 - Unavailable videos that YouTube hides do not appear in the main list; use **Find deleted/private videos** to scan them.
 - Auto-generated mixes (`RD…`) cannot be edited, only copied.
-- **Liked videos** is not a regular playlist. There, **Remove**, **Cut** and **Move…** remove your like from the video (the same as clicking YouTube's own like button again). Sorting, To top / To bottom, Paste, Re-add and Find deleted/private videos are turned off in this list.
+- **Liked videos** is not a regular playlist. There, **Remove** and **Move…** remove your like from the video (the same as clicking YouTube's own like button again). Sorting, To top / To bottom, Re-add and Find deleted/private videos are turned off in this list.
 - The extension **never likes videos** and never changes any view, like or subscriber counts on your behalf. It only performs the action you clicked, with your own account.
 - After a change, YouTube's own page may still show the old state; use **Refresh page** in the panel.
 
@@ -102,7 +102,7 @@ Geliştiriciler repoyu klonlayıp aynı şekilde yükleyebilir: `git clone https
 
 ### Özellikler
 - Tık ile seçin, **Shift+tık** ile aralık seçin, `⌘/Ctrl+A` ile tümünü seçin, ↑/↓ ve boşluk ile klavyeden gezinin
-- Başlık/kanal araması ve **Eşleşenleri seç**; **Ters çevir**; **Tekrarları seç** (ilki hariç)
+- Başlık/kanal araması ve **Eşleşenleri seç** (tekrar tıklayınca seçimleri kaldırılır); **Ters çevir**; **Tekrarları seç** (ilki hariç; yalnızca listede tekrar eden video varsa görünür)
 - **Kanala göre seç:** açılır listede kanallar video sayısıyla (çoktan aza); sağ tıkta "Bu kanaldan tümünü seç"
 - **Süreye göre seç:** 1 dk'dan kısa, 1–10 dk, 10–30 dk, 30–60 dk, 1 saat ve üzeri, süresi belirsiz (canlı/yaklaşan) ya da **özel aralık** (dakika; ondalık için virgül/nokta; üst sınır boşsa sınırsız). Aralıklar alt sınırı dahil, üst sınırı hariç tutar; hazır aralıklar çakışmaz.
 - Kanal/süre seçimleri mevcut seçime **ekler** ve yalnızca görünen (aramaya uyan) videolara uygulanır.
@@ -111,7 +111,7 @@ Geliştiriciler repoyu klonlayıp aynı şekilde yükleyebilir: `git clone https
 - **Başa al / Sona al**: seçilenleri kendi sıralarını koruyarak taşır (en az sayıda taşıma ile)
 - **Listeyi sırala**: başlık, kanal, süre, ters çevir, karıştır. İşlemden sonra sonuç sunucudan yeniden okunup doğrulanır.
 - **Kaldır** (onaylı) ve **Geri ekle** (geri eklenenler liste sonuna gider)
-- Pano: `⌘/Ctrl+C` ile kopyalayın, `⌘/Ctrl+X` ile kesin, başka listeye geçin, `⌘/Ctrl+V` ile yapıştırın (sekmeler arasında da çalışır)
+- Panelin altında seçili video sayısı ve toplam süresi, listenin toplam süresiyle birlikte gösterilir
 - Sağ tık menüsü, açık/koyu tema
 - Panel altı: isteğe bağlı **Destek ol** bağlantısı (GitHub Sponsors), mağaza sayfasına giden **Değerlendir** bağlantısı ve **Hata bildir** bağlantısı (Chrome'da Chrome Web Mağazası destek sayfası, Firefox'ta GitHub issues). 5 başarılı toplu işlemden sonra değerlendirme isteği bir kez gösterilir, bir daha gösterilmez.
 - 31 dilde arayüz: Almanca, Çekçe, Çince (Basitleştirilmiş ve Geleneksel), Danca, Endonezce, Estonca, Felemenkçe, Fince, Fransızca, Hintçe, İngilizce, İspanyolca (İspanya ve Latin Amerika), İsveççe, İtalyanca, Japonca, Katalanca, Korece, Lehçe, Letonca, Litvanca, Norveççe, Portekizce (Brezilya ve Portekiz), Rusça, Slovakça, Slovence, Türkçe, Ukraynaca ve Vietnamca. Panel başlığındaki dil menüsünden değiştirilir (seçim hatırlanır; seçim yapılmamışsa YouTube'un dili kullanılır). Türkçe ve İngilizce geliştirici tarafından yazıldı; diğer çeviriler anadili konuşanlarca gözden geçirilmedi, düzeltmeler için [issue](https://github.com/mustafacicek-eee/youtube-playlist-multiselect/issues) açabilirsiniz.
@@ -121,14 +121,14 @@ Gizlilik politikasının tamamı: [PRIVACY.md](PRIVACY.md)
 
 - `permissions` alanı boş: eklenti hiçbir Chrome izni istemez, yalnızca `https://www.youtube.com/*` sayfalarında çalışır.
 - Tüm istekler YouTube'un kendi web istemcisinin kullandığı `youtube.com/youtubei/v1/...` uç noktalarına, sizin oturumunuzla gider. Üçüncü tarafa veri gönderilmez, analitik yoktur.
-- Pano verisi, dil seçiminiz, arama modu ve tek seferlik değerlendirme isteği sayacı yalnızca tarayıcının `youtube.com` localStorage'ında (`msx.clipboard.v1`, `msx.lang.v1`, `msx.regex.v1`, `msx.rate.v1`) tutulur.
+- Dil seçiminiz, arama modu ve tek seferlik değerlendirme isteği sayacı yalnızca tarayıcının `youtube.com` localStorage'ında (`msx.lang.v1`, `msx.regex.v1`, `msx.rate.v1`) tutulur. 1.3.3'ten önceki sürümlerin kaydettiği pano verisi (`msx.clipboard.v1`) otomatik olarak silinir.
 
 ### Doğrulama durumu (2026-09-24)
 **Oturum açık gerçek hesapta, geçici özel test listelerinde canlı doğrulandı:**
 - Liste okuma (oturumlu), listelerinizi getirme (`get_add_to_playlist`), SAPISIDHASH yetkilendirmesi
 - Liste oluşturma, ekleme, kaldırma, geri ekleme, kopyalama (tekrar atlama), taşıma
 - Sıralama: önüne/arkasına taşıma, 20'lik toplu gönderim; arayüzden 236 videoluk başlık sıralaması (210 taşıma, ~15 sn) sunucuda doğrulandı
-- Arayüz: panel, shift aralık seçimi, kanal/süre seçimi (beklenen sayılarla birebir), sona alma, Delete ile kaldırma + Geri ekle, Kopyala… penceresi, ⌘C/⌘V ile listeler arası yapıştırma, YouTube içi sayfa geçişini algılama, Trusted Types (0 ihlal)
+- Arayüz: panel, shift aralık seçimi, kanal/süre seçimi (beklenen sayılarla birebir), sona alma, Delete ile kaldırma + Geri ekle, Kopyala… penceresi, YouTube içi sayfa geçişini algılama, Trusted Types (0 ihlal)
 - Gizli video tespiti iki biçimde de: başkasının listesi (982 videoda 8 silinmiş, 2 özel, 35 bölge kısıtlı) ve kendi listeniz (bölge kısıtlı video doğru korundu)
 
 **Doğrulanamayanlar:**
@@ -139,7 +139,7 @@ Gizlilik politikasının tamamı: [PRIVACY.md](PRIVACY.md)
 ### Sınırlamalar
 - YouTube'un gizlediği erişilemeyen videolar ana listede görünmez; **Silinmiş/özel videoları bul** ile ayrıca taranır.
 - Otomatik karışık listeler (`RD…`) düzenlenemez, yalnızca kopyalanabilir.
-- **Beğenilen videolar** normal bir liste değildir. Bu listede **Kaldır**, **Kes** ve **Taşı…** videodaki beğeninizi geri alır (YouTube'un kendi beğen düğmesine tekrar basmakla aynı). Sıralama, Başa al / Sona al, Yapıştır, Geri ekle ve Silinmiş/özel videoları bul bu listede kapalıdır.
+- **Beğenilen videolar** normal bir liste değildir. Bu listede **Kaldır** ve **Taşı…** videodaki beğeninizi geri alır (YouTube'un kendi beğen düğmesine tekrar basmakla aynı). Sıralama, Başa al / Sona al, Geri ekle ve Silinmiş/özel videoları bul bu listede kapalıdır.
 - Eklenti **hiçbir zaman video beğenmez**; sizin adınıza izlenme, beğeni ya da abone sayılarını değiştirmez. Yalnızca sizin tıkladığınız işlemi, kendi hesabınızla yapar.
 - Değişiklikten sonra YouTube'un kendi sayfası eski hâli gösterebilir; paneldeki **Sayfayı yenile** ile güncelleyin.
 

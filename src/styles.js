@@ -81,12 +81,13 @@ select.btn { appearance: auto; padding-right: 8px; }
 .row .dup { color: var(--danger); font-size: 11px; margin-left: 4px; }
 .empty { padding: 32px 16px; text-align: center; color: var(--fg2); }
 .foot { padding: 8px 12px 12px; display: flex; flex-direction: column; gap: 6px; }
-.foot .info { color: var(--fg2); font-size: 12px; display: flex; justify-content: space-between; gap: 8px; }
+.foot .info { color: var(--fg2); font-size: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; }
+.foot .info > span:first-child { white-space: nowrap; } /* seçim/süre bilgisi bölünmez; sığmazsa kısayollar alt satıra geçer */
 .foot .info b { color: var(--fg); }
 .foot .row2 { display: flex; flex-wrap: wrap; gap: 6px; }
 .kbd { color: var(--fg2); font-size: 11px; margin-left: 4px; }
-.credit { color: var(--fg2); font-size: 11px; text-align: right; }
-.credit a { color: var(--accent); text-decoration: none; }
+.credit { color: var(--fg2); font-size: 13px; text-align: right; }
+.credit a { color: var(--accent); text-decoration: none; white-space: nowrap; }
 .credit a:hover { text-decoration: underline; }
 .overlay {
   position: absolute; inset: 0; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; z-index: 5;
