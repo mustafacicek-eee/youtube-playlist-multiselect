@@ -70,7 +70,7 @@
   // ---------- Durum ----------
   const S = {
     open: false, playlistId: null, title: '', total: null, items: [], rows: new Map(), selected: new Set(),
-    anchor: null, focus: null, filter: '', visible: [], busy: false, changed: false, loadToken: 0,
+    anchor: null, focus: null, filter: '', visible: [], busy: false, changed: false, loadToken: 0, placing: false,
   };
   // RegEx arama modu (youtube.com localStorage'ında hatırlanır)
   const REGEX_KEY = 'msx.regex.v1';
@@ -94,11 +94,105 @@
   const shadow = host.attachShadow({ mode: 'open' });
   shadow.appendChild(h('style', { text: M.css }));
 
-  // Başlatıcı: solda paneli açan düğme, sağda onu bu sekmede gizleyen çarpı (sayfa yenilenince geri gelir; hiçbir şey kaydedilmez).
+  // Başlatıcı: solda paneli açan düğme, sağda onu bu sekmede gizleyen çarpı (sayfa yenilenince geri gelir).
+  // Sürüklenerek taşınabilir; konum youtube.com localStorage'ında tutulur (eklenti güncellemelerinde korunur).
   let launcherDismissed = false;
-  const launcherMain = h('button', { class: 'lmain', type: 'button', title: 'Playlist Multiselect', onclick: () => openPanel() }, '☑ ', t('launcher'));
+  const launcherGrip = h('span', { class: 'lgrip', 'aria-hidden': 'true' }, '⋮⋮');
+  /** Başlatıcı simgesi: işaretli kutu (SVG; yazı tipine/emojiye bağlı değil, her sistemde aynı görünür). */
+  function launcherIcon() {
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    for (const [k, v] of [['viewBox', '0 0 24 24'], ['width', '18'], ['height', '18'], ['fill', 'none'], ['stroke', 'currentColor'],
+      ['stroke-width', '2'], ['stroke-linecap', 'round'], ['stroke-linejoin', 'round'], ['aria-hidden', 'true'], ['class', 'licon']]) svg.setAttribute(k, v);
+    const rect = document.createElementNS(NS, 'rect');
+    for (const [k, v] of [['x', '3.5'], ['y', '3.5'], ['width', '17'], ['height', '17'], ['rx', '3.5']]) rect.setAttribute(k, v);
+    const tick = document.createElementNS(NS, 'path');
+    tick.setAttribute('d', 'M8 12.5l2.8 2.8L16.5 9');
+    svg.appendChild(rect);
+    svg.appendChild(tick);
+    return svg;
+  }
+  const launcherLabel = h('span', { text: t('launcher') });
+  // Üç bölüm: tutamaç (yalnızca sürükler) | ana düğme (paneli açar) | × (gizler); her biri ayrı çizgi ve üzerine gelince gri vurgu.
+  const launcherMain = h('button', { class: 'lmain', type: 'button', title: 'Playlist Multiselect', onclick: () => openPanel() }, launcherIcon(), launcherLabel);
   const launcherHide = h('button', { class: 'lhide', type: 'button', title: t('hide'), 'aria-label': t('hide'), onclick: () => { launcherDismissed = true; updateLauncher(); } }, '✕');
-  const launcher = h('div', { class: 'launcher', hidden: true }, launcherMain, launcherHide);
+  const launcher = h('div', { class: 'launcher', hidden: true }, launcherGrip, launcherMain, launcherHide);
+
+  const POS_KEY = 'msx.launcherPos.v1';
+  let launcherPos = (() => {
+    try {
+      const p = JSON.parse(localStorage.getItem(POS_KEY) || 'null');
+      return p && Number.isFinite(p.x) && Number.isFinite(p.y) ? { x: p.x, y: p.y } : null;
+    } catch (_) { return null; }
+  })();
+  function setLauncherXY(x, y) {
+    launcher.style.left = x + 'px';
+    launcher.style.top = y + 'px';
+    launcher.style.bottom = 'auto';
+  }
+  /** Kayıtlı konumu uygular; pencere küçüldüyse ekranın içine çeker (kayda dokunmaz). */
+  function placeLauncher() {
+    if (!launcherPos || launcher.hidden) return;
+    const r = launcher.getBoundingClientRect();
+    const c = core.clampPos(launcherPos.x, launcherPos.y, r.width, r.height, window.innerWidth, window.innerHeight);
+    setLauncherXY(c.x, c.y);
+  }
+  let drag = null;
+  let suppressClick = false;
+  // Hareketler basıldığı andan itibaren tüm pencerede dinlenir: fare hızlı çekilip ilk hareket olayı düğmenin
+  // dışında oluşsa bile sürükleme kaçmaz. Bırakınca dinleyiciler kaldırılır.
+  function listenDrag(on) {
+    const f = on ? window.addEventListener : window.removeEventListener;
+    f.call(window, 'pointermove', onDragMove, true);
+    f.call(window, 'pointerup', endDrag, true);
+    f.call(window, 'pointercancel', endDrag, true);
+  }
+  // Tarayıcının yerleşik sürükle-bırakı engellenir. Neden: düğme fareyle hemen kaydığı için tarayıcı birkaç piksel sonra
+  // basılan noktada alttaki YouTube öğesini (küçük resim/bağlantı) bulup onu sürüklemeye başlıyor ve bizim sürüklemeyi
+  // pointercancel ile kesiyordu (canlı gözlem, 2026-12-13). mousedown'ın varsayılanı engellenince click yine çalışır.
+  launcher.addEventListener('mousedown', (e) => {
+    if (e.button === 0 && !e.target.closest('.lhide')) e.preventDefault();
+  });
+  window.addEventListener('dragstart', (e) => { if (drag) e.preventDefault(); }, true);
+  launcher.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || e.target.closest('.lhide')) return;
+    const r = launcher.getBoundingClientRect();
+    drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: r.left, oy: r.top, w: r.width, h: r.height, moved: false };
+    listenDrag(true);
+  });
+  function onDragMove(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    // Tuş pencere dışında bırakıldıysa pointerup gelmeyebilir: tuş artık basılı değilse sürüklemeyi bitir.
+    if (e.pointerType === 'mouse' && e.buttons === 0) { endDrag(e); return; }
+    const dx = e.clientX - drag.sx;
+    const dy = e.clientY - drag.sy;
+    if (!drag.moved) {
+      if (Math.abs(dx) < 5 && Math.abs(dy) < 5) return; // küçük kıpırdama tıklama sayılır
+      drag.moved = true;
+      try { launcher.setPointerCapture(e.pointerId); } catch (_) { /* yok say */ }
+      launcher.classList.add('dragging');
+    }
+    e.preventDefault();
+    const c = core.clampPos(drag.ox + dx, drag.oy + dy, drag.w, drag.h, window.innerWidth, window.innerHeight);
+    setLauncherXY(c.x, c.y);
+  }
+  function endDrag(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    listenDrag(false);
+    const d = drag;
+    drag = null;
+    if (!d.moved) return;
+    launcher.classList.remove('dragging');
+    const r = launcher.getBoundingClientRect();
+    launcherPos = { x: Math.round(r.left), y: Math.round(r.top) };
+    try { localStorage.setItem(POS_KEY, JSON.stringify(launcherPos)); } catch (_) { /* yok say */ }
+    suppressClick = true; // sürüklemenin sonundaki tıklama paneli açmasın
+    setTimeout(() => { suppressClick = false; }, 0);
+  }
+  launcher.addEventListener('click', (e) => {
+    if (suppressClick) { e.stopPropagation(); e.preventDefault(); }
+  }, true);
+  window.addEventListener('resize', placeLauncher);
   const elTitle = h('h2');
   const elSub = h('div', { class: 'sub' });
   const elSearch = h('input', { class: 'search', type: 'text', placeholder: t('search') });
@@ -128,8 +222,13 @@
     moveTo: btn(t('moveTo'), () => doCopyOrMove(true)),
     toTop: btn(t('toTop'), () => doMoveSelection('top')),
     toBottom: btn(t('toBottom'), () => doMoveSelection('bottom')),
+    placeBtn: btn(t('placeBtn'), () => startPlacing()),
     remove: btn(t('remove'), doRemove, 'danger'),
   };
+  // Yer seçme modu şeridi (Şuraya taşı…)
+  const elPlaceText = h('span');
+  const elPlaceCancel = h('button', { class: 'btn', type: 'button', onclick: () => stopPlacing() }, t('cancel'));
+  const elPlace = h('div', { class: 'place', hidden: true, role: 'status' }, elPlaceText, h('span', { class: 'kbd', text: 'Esc' }), elPlaceCancel);
   const elToastText = h('span');
   const elToastBtns = h('div');
   const elToastClose = h('button', { title: t('close'), onclick: () => hideToast() }, '✕');
@@ -178,10 +277,11 @@
     h('div', { class: 'bar' }, elSearch, elRegex, B.selMatches),
     h('div', { class: 'bar' }, B.all, B.none, B.invert, B.dups, B.findDead),
     h('div', { class: 'bar sels' }, elChannel, elDuration, elSort),
+    elPlace,
     elList,
     h('div', { class: 'foot' },
       h('div', { class: 'info' }, elInfo, elKeys),
-      h('div', { class: 'row2' }, B.copyTo, B.moveTo, B.toTop, B.toBottom, B.remove),
+      h('div', { class: 'row2' }, B.copyTo, B.moveTo, B.toTop, B.toBottom, B.placeBtn, B.remove),
       h('div', { class: 'credit' },
         'Mustafa Çiçek · ',
         h('a', { href: 'https://www.linkedin.com/in/mustafacicek-eee/', target: '_blank', rel: 'noopener noreferrer', text: 'LinkedIn' }),
@@ -214,7 +314,7 @@
   syncRegexUI();
   /** Kurulumda bir kez yazılan sabit etiketleri seçili dile göre yeniden yazar. */
   function relabel() {
-    launcherMain.textContent = '☑ ' + t('launcher');
+    launcherLabel.textContent = t('launcher');
     launcherHide.title = t('hide');
     launcherHide.setAttribute('aria-label', t('hide'));
     syncRegexUI();
@@ -234,6 +334,8 @@
     elReloadBtn.title = t('reload');
     elCloseBtn.title = t('close');
     elToastClose.title = t('close');
+    elPlaceCancel.textContent = t('cancel');
+    syncPlaceUI();
     syncFilterMsg();
     const em = elList.querySelector('[data-empty]');
     if (em) em.textContent = t('empty');
@@ -272,6 +374,7 @@
     panel.focus();
   }
   function closePanel() {
+    stopPlacing();
     S.open = false;
     panel.hidden = true;
     closeMenu();
@@ -283,12 +386,14 @@
     const eligible = !!id && location.pathname === '/playlist'; // video izleme sayfasında (/watch) gösterilmez
     if (S.open && id !== S.playlistId) { closePanel(); S.items = []; S.selected.clear(); }
     launcher.hidden = !eligible || S.open || launcherDismissed;
+    placeLauncher();
   }
 
   // ---------- Yükleme ----------
   async function load() {
     const id = currentListId() || S.playlistId;
     if (!id) return;
+    stopPlacing(); // liste yeniden çizilir; yer seçme modu iptal
     const token = ++S.loadToken;
     const sameList = S.playlistId === id;
     const keepSel = sameList ? new Set(S.selected) : new Set();
@@ -371,7 +476,14 @@
   function updateSub() {
     const hidden = S.total != null && S.total > S.items.length ? S.total - S.items.length : 0;
     const dur = S.items.reduce((a, it) => a + (it.duration || 0), 0);
-    elSub.textContent = t('videos', S.items.length) + ' · ' + t('total', core.formatDuration(dur)) + (hidden ? t('hiddenNote', hidden) : '');
+    elSub.textContent = t('videos', S.items.length) + ' · ' + t('total', core.formatDuration(dur));
+    if (!hidden) return;
+    // "N erişilemeyen video YouTube tarafından gizli" notu: tıklanınca gizli videolar penceresi açılır (destekleniyorsa).
+    const note = t('hiddenNote', hidden).replace(/^\s*·\s*/, '');
+    elSub.appendChild(document.createTextNode(' · '));
+    if (S.playlistId && !isMix(S.playlistId) && !isLiked(S.playlistId)) {
+      elSub.appendChild(h('button', { class: 'sublink', type: 'button', onclick: () => doFindDead() }, note));
+    } else elSub.appendChild(document.createTextNode(note));
   }
 
   function applyFilter() {
@@ -465,6 +577,8 @@
     B.moveTo.disabled = busy || !has || !edit;
     B.toTop.disabled = busy || !has || !canReorder();
     B.toBottom.disabled = busy || !has || !canReorder();
+    B.placeBtn.disabled = busy || !has || !canReorder();
+    if (S.placing && (busy || !has || !canReorder())) stopPlacing(); // seçim boşaldıysa mod kapanır
     B.remove.disabled = busy || !has || !edit;
     elSort.disabled = busy || !canReorder() || S.items.length < 2;
     B.findDead.disabled = busy || !S.playlistId || isMix(S.playlistId) || isLiked(S.playlistId);
@@ -551,6 +665,11 @@
   }
 
   elList.addEventListener('click', (e) => {
+    if (S.placing) { // yer seçme modu: tıklanan videonun üst/alt yarısına göre taşı (seçim değişmez)
+      const d = dropTarget(e);
+      if (d && d.where) { stopPlacing(); doMoveSelection(d.where === 'above' ? { before: d.k } : { after: d.k }); }
+      return;
+    }
     const row = e.target.closest('.row');
     if (!row || S.busy) return;
     const k = row.getAttribute('data-key');
@@ -562,11 +681,14 @@
   });
   elList.addEventListener('mousedown', (e) => { if (e.shiftKey) e.preventDefault(); });
   elList.addEventListener('contextmenu', (e) => {
+    stopPlacing();
     const row = e.target.closest('.row');
     if (!row) return;
     e.preventDefault();
     const k = row.getAttribute('data-key');
-    if (!S.selected.has(k)) { S.selected = new Set([k]); S.anchor = k; }
+    // Seçim yoksa tıklanan satır seçilir. Seçim varken seçili olmayan satıra sağ tıklanırsa seçim korunur ve
+    // menü o satırı hedef olarak sunar (Seçilenleri bunun üstüne/altına taşı).
+    if (!S.selected.size) { S.selected = new Set([k]); S.anchor = k; }
     setFocus(k, false);
     refreshSelectionUI();
     openMenu(e.clientX, e.clientY, k);
@@ -595,6 +717,53 @@
     if (v) doSort(v, elSort.querySelector('option[value="' + v + '"]').textContent);
   });
 
+  // ---------- Yer seçme modu (Şuraya taşı…) ----------
+  // Düğmeye basınca liste moda girer: fare bir videonun üst yarısındaysa üstüne, alt yarısındaysa altına bir çizgi çıkar;
+  // tıklanınca seçilenler oraya taşınır. Seçili videolar hedef olamaz. Esc / İptal / düğmeye yeniden basmak modu kapatır.
+  let dropMark = null;
+  function clearDropMark() {
+    if (!dropMark) return;
+    dropMark.row.classList.remove('drop-above', 'drop-below');
+    dropMark = null;
+  }
+  function syncPlaceUI() {
+    elPlace.hidden = !S.placing;
+    elList.classList.toggle('placing', S.placing);
+    B.placeBtn.classList.toggle('on', S.placing);
+    elPlaceText.textContent = t('placeHint');
+  }
+  function startPlacing() {
+    if (S.placing) { stopPlacing(); return; }
+    if (!S.selected.size || S.busy || !canReorder()) return;
+    closeMenu();
+    S.placing = true;
+    syncPlaceUI();
+    panel.focus({ preventScroll: true });
+  }
+  function stopPlacing() {
+    if (!S.placing) return;
+    S.placing = false;
+    clearDropMark();
+    syncPlaceUI();
+  }
+  /** Fare olayından hedef: {row, k, where: 'above'|'below'|null}; seçili satırda where = null. */
+  function dropTarget(e) {
+    const row = e.target && e.target.closest ? e.target.closest('.row') : null;
+    if (!row || !elList.contains(row)) return null;
+    const k = row.getAttribute('data-key');
+    if (S.selected.has(k)) return { row, k, where: null };
+    const r = row.getBoundingClientRect();
+    return { row, k, where: e.clientY < r.top + r.height / 2 ? 'above' : 'below' };
+  }
+  elList.addEventListener('mousemove', (e) => {
+    if (!S.placing) return;
+    const d = dropTarget(e);
+    if (d && dropMark && d.row === dropMark.row && d.where === dropMark.where) return;
+    clearDropMark();
+    if (d && d.where) { d.row.classList.add('drop-' + d.where); dropMark = { row: d.row, where: d.where }; }
+  });
+  elList.addEventListener('mouseleave', () => clearDropMark());
+
   // ---------- Bağlam menüsü ----------
   let menuEl = null;
   function closeMenu() { if (menuEl) { menuEl.remove(); menuEl = null; } }
@@ -603,7 +772,10 @@
     const mi = (label, fn, dis, kbd) => h('button', { disabled: !!dis, onclick: () => { closeMenu(); fn(); } }, h('span', { text: label }), kbd ? h('span', { class: 'kbd', text: kbd }) : null);
     const edit = canEdit();
     const has = S.selected.size > 0;
-    menuEl = h('div', { class: 'menu', role: 'menu' },
+    // Seçili olmayan satır = taşıma hedefi: yalnızca seçim komutları ve "bunun üstüne/altına taşı" gösterilir.
+    // (Kopyala/Kaldır gibi komutlar burada gösterilmez; tıklanan satıra değil seçime uygulanacakları karışmasın.)
+    const asTarget = has && !S.selected.has(k);
+    const selectCmds = [
       mi(t('menuSelectOnly'), () => { setSelection([k]); S.anchor = k; }),
       (() => {
         const it = itemByKey().get(k);
@@ -614,12 +786,18 @@
         return mi(t('menuChannel', n), () => selectChannel(ch));
       })(),
       h('hr'),
-      mi(t('copyTo'), () => doCopyOrMove(false), !has || !api.isLoggedIn()),
-      mi(t('moveTo'), () => doCopyOrMove(true), !has || !edit),
-      mi(t('toTop'), () => doMoveSelection('top'), !has || !edit),
-      mi(t('toBottom'), () => doMoveSelection('bottom'), !has || !edit),
-      h('hr'),
-      mi(t('remove'), doRemove, !has || !edit, 'Del'));
+    ];
+    menuEl = asTarget
+      ? h('div', { class: 'menu', role: 'menu' }, selectCmds,
+        mi(t('menuAbove'), () => doMoveSelection({ before: k }), !canReorder()),
+        mi(t('menuBelow'), () => doMoveSelection({ after: k }), !canReorder()))
+      : h('div', { class: 'menu', role: 'menu' }, selectCmds,
+        mi(t('copyTo'), () => doCopyOrMove(false), !has || !api.isLoggedIn()),
+        mi(t('moveTo'), () => doCopyOrMove(true), !has || !edit),
+        mi(t('toTop'), () => doMoveSelection('top'), !has || !canReorder()),
+        mi(t('toBottom'), () => doMoveSelection('bottom'), !has || !canReorder()),
+        h('hr'),
+        mi(t('remove'), doRemove, !has || !edit, 'Del'));
     panel.appendChild(menuEl);
     const r = menuEl.getBoundingClientRect();
     menuEl.style.left = Math.max(4, Math.min(x, window.innerWidth - r.width - 4)) + 'px';
@@ -632,6 +810,8 @@
     e.stopPropagation(); // YouTube kısayolları (k, j, boşluk…) tetiklenmesin
     const inField = /^(INPUT|SELECT|TEXTAREA)$/.test((e.target && e.target.tagName) || '') && e.target.type !== 'checkbox';
     const mod = e.metaKey || e.ctrlKey;
+    if (S.placing && e.key === 'Escape') { e.preventDefault(); stopPlacing(); return; }
+    if (S.placing && !inField) { if (e.key !== 'Tab') e.preventDefault(); return; } // modda liste kısayolları kapalı (ör. Del)
     if (e.key === 'Escape') {
       e.preventDefault();
       if (menuEl) return closeMenu();
@@ -668,6 +848,7 @@
   let modalOpen = false;
   let modalCancel = null;
   function modal(title, bodyNodes, buttons, { dismissible = true } = {}) {
+    stopPlacing();
     return new Promise((resolve) => {
       const overlay = h('div', { class: 'overlay' });
       const done = (v) => { overlay.remove(); modalOpen = false; modalCancel = null; panel.focus({ preventScroll: true }); resolve(v); };
@@ -726,6 +907,7 @@
 
   async function runTask(fn) {
     if (S.busy) return;
+    stopPlacing();
     S.busy = true;
     updateFooter();
     progressOpen();
@@ -794,7 +976,51 @@
   }
 
   // ---------- İşlemler ----------
-  /** Hedefe ekler; {added, skipped, targetId, targetTitle} döner. */
+  /**
+   * Eklemeden sonra hedef listeyi okur; eklenen videolar henüz görünmüyorsa kısa aralıklarla yeniden dener.
+   * core.orderAddedBlock sonucunu ya da (setVideoId eksikse) null döndürür.
+   */
+  async function readAddedBlock(playlistId, beforeSet, wanted) {
+    let st = null;
+    for (const ms of [800, 1500, 3000]) {
+      await wait(ms);
+      const tl = await api.fetchPlaylist(playlistId);
+      st = core.orderAddedBlock(tl.items, beforeSet, wanted);
+      if (!st || st.newCount >= wanted.length) return st;
+    }
+    return st; // hepsi görünmediyse görünenlerle devam edilir; sonuç ayrıca doğrulanır
+  }
+
+  /**
+   * Eklenen videoları hedefte kaynaktaki sıraya getirir. YouTube'un "yeni videoları en üste ekle" ayarı açık listede
+   * 50'lik ekleme grupları ters sıraya giriyor (canlı test, 2026-12-09). Videolar yeni yerlerinde kalır; yalnızca
+   * kendi aralarındaki sıra düzeltilir. Ayar kapalıysa taşıma gerekmez, hiçbir değişiklik yapılmaz.
+   * Videolar zaten eklenmiş olduğundan hata fırlatmaz: true = sıra doğrulandı, false = düzeltilemedi/doğrulanamadı.
+   */
+  async function fixAddedOrder(playlistId, beforeSet, wanted) {
+    if (wanted.length < 2) return true;
+    try {
+      let batch = 20;
+      let lastMoves = Infinity;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        progress(t('verifying'), 0, 0);
+        const st = await readAddedBlock(playlistId, beforeSet, wanted);
+        if (!st || st.newCount < wanted.length) return false;
+        const plan = core.planReorder(st.keys, st.desired);
+        if (!plan.moves.length) return true;
+        // Önceki denemeden sonra ilerleme yoksa (ör. liste otomatik sıralanıyor) gereksiz istek gönderilmez.
+        if (attempt === 2 || plan.moves.length >= lastMoves) return false;
+        lastMoves = plan.moves.length;
+        await api.applyMoves(playlistId, plan.moves, (d, n) => progress(t('moving', d, n), d, n), batch);
+        batch = 1; // sunucu toplu taşımayı farklı yorumladıysa kalanlar tek tek denenir
+      }
+    } catch (e) {
+      console.warn('[Playlist Multiselect] order fix', e, e && e.detail);
+    }
+    return false;
+  }
+
+  /** Hedefe ekler; {added, skipped, targetId, targetTitle, orderOk} döner (orderOk: true/false; hedef okunamadıysa null). */
   async function addToTarget(target, videoIds) {
     const unique = Array.from(new Set(videoIds));
     if (target.type === 'new') {
@@ -803,25 +1029,31 @@
       const id = await api.createPlaylist(target.title, target.privacy, first);
       const rest = unique.slice(50);
       if (rest.length) await api.addVideos(id, rest, (d, n) => progress(t('adding', d + first.length, n + first.length), d, n));
-      return { added: unique.length, skipped: 0, targetId: id, targetTitle: target.title };
+      // İlk 50 video tek istekte oluşturmayla girer ve sırası korunur; birden fazla grup varsa sıra kontrol edilir.
+      const orderOk = rest.length ? await fixAddedOrder(id, new Set(), unique) : true;
+      return { added: unique.length, skipped: 0, targetId: id, targetTitle: target.title, orderOk };
     }
     if (target.id === S.playlistId) throw new Error(t('sameList'));
     let existing = new Set();
+    let beforeSet = null;
     progress(t('readingTarget'), 0, 0);
     let targetTitle = target.title;
     try {
       const tl = await api.fetchPlaylist(target.id);
       existing = new Set(tl.items.map((x) => x.videoId));
+      if (tl.items.every((x) => x.setVideoId)) beforeSet = new Set(tl.items.map((x) => x.setVideoId));
       if (tl.title) targetTitle = tl.title;
-    } catch (_) { /* hedef okunamazsa tekrar kontrolü yapılmadan eklenir */ }
+    } catch (_) { /* hedef okunamazsa tekrar kontrolü ve sıra düzeltmesi yapılmadan eklenir */ }
     const toAdd = unique.filter((v) => !existing.has(v));
     if (toAdd.length) await api.addVideos(target.id, toAdd, (d, n) => progress(t('adding', d, n), d, n));
-    return { added: toAdd.length, skipped: unique.length - toAdd.length, targetId: target.id, targetTitle };
+    const orderOk = beforeSet ? await fixAddedOrder(target.id, beforeSet, toAdd) : null;
+    return { added: toAdd.length, skipped: unique.length - toAdd.length, targetId: target.id, targetTitle, orderOk };
   }
 
   async function doCopyOrMove(isMove) {
     const items = selectedItems();
     if (!items.length || S.busy) return;
+    if (overLimit(items.length)) return;
     const target = await pickTarget(isMove);
     if (!target) return;
     if (isMove && !(await confirmBox(t('confirmMove', items.length, target.title), false))) return;
@@ -841,12 +1073,14 @@
     const openBtn = { label: t('openList'), fn: () => { location.href = '/playlist?list=' + encodeURIComponent(res.targetId); } };
     const msg = isMove ? t('doneMove', items.length) + (res.skipped ? ' ' + t('doneAddSkip', res.added, res.skipped) : '')
       : (res.skipped ? t('doneAddSkip', res.added, res.skipped) : t('doneAdd', res.added));
-    doneToast(msg, [openBtn]);
+    if (res.orderOk === false) toast(msg + ' ' + t('orderFixFail'), [openBtn], true);
+    else doneToast(msg, [openBtn]);
   }
 
   async function doRemove() {
     const items = selectedItems();
     if (!items.length || S.busy || !canEdit()) return;
+    if (overLimit(items.length)) return;
     if (!(await confirmBox(t('confirmRemove', items.length), true))) return;
     let ok = false;
     const pid = S.playlistId;
@@ -861,10 +1095,13 @@
     if (isLiked(pid)) { toast(t('doneRemove', items.length)); return; } // LL'de "Geri ekle" = toplu beğeni; sunulmaz
     const vids = items.map((x) => x.videoId);
     toast(t('doneRemove', items.length) + ' ' + t('undoNote'), [{ label: t('undo'), fn: () => runTask(async () => {
+      const beforeSet = S.playlistId === pid && S.items.every((x) => x.setVideoId) ? new Set(S.items.map((x) => x.setVideoId)) : null;
       await api.addVideos(pid, vids, (d, n) => progress(t('adding', d, n), d, n));
+      const orderOk = beforeSet ? await fixAddedOrder(pid, beforeSet, Array.from(new Set(vids))) : null;
       progress(t('verifying'), 0, 0);
       await reloadAfterChange();
-      toast(t('doneAdd', vids.length));
+      if (orderOk === false) toast(t('doneAdd', vids.length) + ' ' + t('orderFixFail'), null, true);
+      else toast(t('doneAdd', vids.length));
     }) }]);
   }
 
@@ -892,11 +1129,14 @@
     throw new Error(t('orderMismatch'));
   }
 
+  /** where: 'top' | 'bottom' | { before: anahtar } | { after: anahtar } */
   async function doMoveSelection(where) {
     if (!S.selected.size || S.busy || !canReorder()) return;
     const desired = core.orderWithSelectionAt(S.items.map(keyOf), S.selected, where);
+    if (!desired) return;
     const plan = core.planReorder(S.items.map(keyOf), desired);
     if (!plan.moves.length) { toast(t('nothingToDo')); return; }
+    if (overLimit(plan.moves.length)) return;
     let n = null;
     await runTask(async () => { n = await applyOrder(desired); });
     if (n != null) doneToast(t('doneOrder', n));
@@ -907,6 +1147,7 @@
     const desired = core.sortItems(S.items, mode).map(keyOf);
     const plan = core.planReorder(S.items.map(keyOf), desired);
     if (!plan.moves.length) { toast(t('nothingToDo')); return; }
+    if (overLimit(plan.moves.length)) return;
     if (!(await confirmBox(t('confirmSort', label, plan.moves.length), false))) return;
     let n = null;
     await runTask(async () => { n = await applyOrder(desired); });
@@ -914,43 +1155,78 @@
   }
 
   // ---------- Silinmiş / özel videolar ----------
+  /**
+   * Gizli satırın yeri, YouTube sayfasındaki numaralarla: "N. ile N+1. video arasında" (N = önündeki görünen video sayısı).
+   * YouTube gizli satırı göstermez ve numaralandırırken atlar; gizli satırın kendi sıra numarası bu yüzden kullanılmaz.
+   */
+  function deadPos(before, visible) {
+    if (before == null) return '';
+    if (before <= 0) return t('deadStart');
+    if (before >= visible) return t('deadEnd', before);
+    return t('deadBetween', before, before + 1);
+  }
+  const ytLink = (videoId) => h('a', { href: 'https://www.youtube.com/watch?v=' + encodeURIComponent(videoId),
+    target: '_blank', rel: 'noopener noreferrer', title: videoId, text: t('openYt') + ' ↗' });
+  function deadRow(title, pos, videoId, tag, tagClass) {
+    return h('div', { class: 'deadrow' },
+      h('div', { class: 'dinfo' },
+        h('div', { class: 'dttl', text: title }),
+        // Konumun yanında açıkça "YouTube göstermiyor": kullanıcı o iki videonun arasına bakıp bir şey bulamayınca şaşırmasın.
+        h('div', { class: 'dpos' }, pos ? pos + ' (' + t('deadNotShown') + ') · ' : '', ytLink(videoId))),
+      h('span', { class: 'pv' + (tagClass ? ' ' + tagClass : ''), text: tag }));
+  }
   function deadModal(res) {
     const del = res.dead.filter((d) => d.kind === 'deleted');
     const prv = res.dead.filter((d) => d.kind === 'private');
     const incDel = h('input', { type: 'checkbox', checked: del.length > 0, disabled: !del.length });
     const incPrv = h('input', { type: 'checkbox', checked: prv.length > 0, disabled: !prv.length });
-    const listBox = h('div', { class: 'plist' }, res.dead.slice().sort((a, b) => (a.index ?? 1e9) - (b.index ?? 1e9)).map((d) =>
-      h('div', { class: 'deadrow' },
-        h('span', { class: 'muted', text: d.index != null ? '#' + (d.index + 1) : '#?' }),
-        h('span', { class: 'mono', text: d.videoId }),
-        h('span', { class: 'pv', text: d.kind === 'deleted' ? t('deadDeleted') : t('deadPrivate') }))));
+    const byIndex = (a, b) => (a.index ?? 1e9) - (b.index ?? 1e9);
+    const visible = res.visibleRows != null ? res.visibleRows : S.items.length;
+    const listBox = h('div', { class: 'plist' }, res.dead.slice().sort(byIndex).map((d) =>
+      deadRow(t('deadUnavail'), deadPos(d.before, visible), d.videoId, d.kind === 'deleted' ? t('deadDeleted') : t('deadPrivate'), 'bad')));
+    const rList = (res.restrictedList || []).slice().sort(byIndex);
+    const restrictedBox = rList.length ? h('div', { class: 'plist' }, rList.map((r) =>
+      deadRow(r.title || t('deadUnavail'), deadPos(r.before, visible), r.videoId, t('deadRegion')))) : null;
+    // YouTube'un bildirdiği toplam (sayfadaki "414 video") ve görünen sayı; toplam bilinmiyorsa görünen + gizli.
+    const total = typeof S.total === 'number' && S.total > visible ? S.total : visible + res.hiddenTotal;
     const edit = canEdit();
     let done = null;
     const removeBtn = h('button', { class: 'btn primary danger', onclick: () => {
       const chosen = res.dead.filter((d) => (d.kind === 'deleted' && incDel.checked) || (d.kind === 'private' && incPrv.checked));
       done(chosen);
-    } }, t('deadRemove'));
+    } }, t('remove'));
     const sync = () => { removeBtn.disabled = !edit || !((incDel.checked && del.length) || (incPrv.checked && prv.length)); };
     incDel.addEventListener('change', sync);
     incPrv.addEventListener('change', sync);
     const body = [
-      h('p', { text: t('deadSummary', res.hiddenTotal, del.length, prv.length) }),
-      res.restricted ? h('p', { text: t('deadRestricted', res.restricted) }) : null,
-      res.unknown ? h('p', { text: t('deadUnknown', res.unknown) }) : null,
+      h('p', { text: t('deadCount', total, visible) + (res.dead.length ? ' ' + t('deadWhy') : '') }),
       res.dead.length ? listBox : h('p', { text: t('deadNone') }),
+      res.restricted ? h('p', { text: t('deadRestricted', res.restricted) }) : null,
+      restrictedBox,
+      res.unknown ? h('p', { text: t('deadUnknown', res.unknown) }) : null,
       res.dead.length ? h('div', { class: 'field' },
-        h('label', { class: 'chk' }, incDel, ' ', t('deadIncDeleted', del.length)),
-        h('label', { class: 'chk' }, incPrv, ' ', t('deadIncPrivate', prv.length))) : null,
+        del.length ? h('label', { class: 'chk' }, incDel, ' ', t('deadIncDeleted', del.length)) : null,
+        prv.length ? h('label', { class: 'chk' }, incPrv, ' ', t('deadIncPrivate', prv.length)) : null) : null,
       res.dead.length ? h('div', { class: 'muted', text: edit ? t('deadNoUndo') : t('deadLogin') }) : null,
       h('div', { class: 'acts' },
         h('button', { class: 'btn', onclick: () => done(null) }, t(res.dead.length ? 'cancel' : 'ok')),
         res.dead.length ? removeBtn : null),
     ];
     sync();
-    const p = modal(t('deadTitle'), body, []);
+    const p = modal(t('deadHead', res.hiddenTotal), body, []);
     const overlay = panel.lastElementChild;
     done = (v) => overlay._done(v);
     return p;
+  }
+
+  // ---------- Tek işlem sınırı ----------
+  // YouTube'un kısa sürede kabul ettiği düzenleme sayısı belgelenmemiş; büyük işlemler yarıda kesilmesin diye
+  // tek işlemde en fazla MAX_CHANGES değişiklik (eklenen/kaldırılan video ya da taşıma) yapılır. Aşılırsa işlem hiç başlamaz.
+  const MAX_CHANGES = 1000;
+  function overLimit(n) {
+    if (n <= MAX_CHANGES) return false;
+    toast(t('tooMany', MAX_CHANGES, n), null, true);
+    return true;
   }
 
   async function doFindDead() {
@@ -963,6 +1239,7 @@
     if (res.noHidden || !res.hiddenTotal) { toast(t('noHidden')); return; }
     const chosen = await deadModal(res);
     if (!chosen || !chosen.length || !canEdit()) return;
+    if (overLimit(chosen.length)) return;
     let out = null;
     await runTask(async () => {
       await api.removeDead(pid, chosen, (d, n) => progress(t('removing', d, n), d, n));

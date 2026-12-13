@@ -360,11 +360,51 @@
     return 'unknown';
   };
 
-  /** Seçilileri başa/sona taşıyan hedef sıra (seçilenlerin kendi aralarındaki sırası korunur). */
+  /**
+   * Seçilileri taşıyan hedef sıra (seçilenlerin kendi aralarındaki sırası korunur, tek blok olurlar).
+   * where: 'top' | 'bottom' | { before: anahtar } | { after: anahtar } (seçili olmayan bir öğenin hemen önü/arkası).
+   * Hedef anahtar listede yoksa ya da seçiliyse null döner.
+   */
   core.orderWithSelectionAt = function (keys, selectedSet, where) {
     const sel = keys.filter((k) => selectedSet.has(k));
     const rest = keys.filter((k) => !selectedSet.has(k));
-    return where === 'top' ? sel.concat(rest) : rest.concat(sel);
+    if (where === 'top') return sel.concat(rest);
+    if (where === 'bottom') return rest.concat(sel);
+    const isBefore = !!where && Object.prototype.hasOwnProperty.call(where, 'before');
+    const isAfter = !!where && Object.prototype.hasOwnProperty.call(where, 'after');
+    if (isBefore === isAfter) return null;
+    const i = rest.indexOf(isBefore ? where.before : where.after);
+    if (i === -1) return null;
+    const at = isBefore ? i : i + 1;
+    return rest.slice(0, at).concat(sel, rest.slice(at));
+  };
+
+  /**
+   * Hedef listeye eklenen videoların kendi aralarındaki sırasını düzeltmek için istenen sıra.
+   * items: hedefin eklemeden sonraki öğeleri, sırayla ({videoId, setVideoId}).
+   * before: eklemeden önce hedefte bulunan setVideoId'ler (Set).
+   * wanted: eklenen videoId'ler, istenen sırayla.
+   * Yeni öğeler YouTube'un koyduğu yerlerde kalır; yalnızca bu yerlerin içinde istenen sıraya dizilir.
+   * ("En üste ekle" ayarı açık listede 50'lik gruplar ters sıraya giriyor (canlı test, 2026-12-09); ayar kapalıysa
+   * yeni öğeler zaten doğru sıradadır ve hiçbir taşıma gerekmez.)
+   * Döndürür: { keys, desired, newCount } (setVideoId dizileri); bir öğenin setVideoId'si yoksa null.
+   */
+  core.orderAddedBlock = function (items, before, wanted) {
+    if (items.some((it) => !it.setVideoId)) return null;
+    const rank = new Map();
+    wanted.forEach((v, i) => { if (!rank.has(v)) rank.set(v, i); });
+    const keys = items.map((it) => it.setVideoId);
+    const slots = [];
+    const fresh = [];
+    items.forEach((it, i) => {
+      if (before.has(it.setVideoId) || !rank.has(it.videoId)) return;
+      slots.push(i);
+      fresh.push({ key: it.setVideoId, r: rank.get(it.videoId), i });
+    });
+    fresh.sort((a, b) => a.r - b.r || a.i - b.i);
+    const desired = keys.slice();
+    slots.forEach((s, j) => { desired[s] = fresh[j].key; });
+    return { keys, desired, newCount: fresh.length };
   };
 
   /** En uzun artan alt dizi (indeks listesi döner). O(n log n). */
@@ -450,6 +490,22 @@
     const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
     const pad = (n) => String(n).padStart(2, '0');
     return h ? `${h}:${pad(m)}:${pad(s)}` : `${m}:${pad(s)}`;
+  };
+
+  /** ids, wanted kümesindekilerin en az `ratio` kadarını içeriyor mu? (wanted boşsa true) */
+  core.coversMost = function (ids, wanted, ratio) {
+    if (!wanted.size) return true;
+    const have = new Set(ids);
+    let n = 0;
+    for (const w of wanted) if (have.has(w)) n++;
+    return n / wanted.size >= ratio;
+  };
+
+  /** Sabit konumlu bir öğenin sol-üst köşesini görünür alanın içinde (kenarlardan `margin` px içeride) tutar. */
+  core.clampPos = function (x, y, w, h, vw, vh, margin) {
+    const m = margin == null ? 8 : margin;
+    const cl = (v, lo, hi) => Math.min(Math.max(v, lo), Math.max(lo, hi));
+    return { x: Math.round(cl(x, m, vw - w - m)), y: Math.round(cl(y, m, vh - h - m)) };
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = core;

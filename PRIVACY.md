@@ -1,6 +1,6 @@
 # Privacy Policy — Playlist Multiselect for YouTube™
 
-**Effective date:** 2026-12-08 · **Developer:** Mustafa Çiçek ([GitHub](https://github.com/mustafacicek-eee))
+**Effective date:** 2026-12-13 · **Developer:** Mustafa Çiçek ([GitHub](https://github.com/mustafacicek-eee))
 
 **English** · [Türkçe](#gizlilik-politikası)
 
@@ -19,6 +19,7 @@ Playlist Multiselect for YouTube™ ("the extension") is a Chrome extension that
 | Language choice (one of the 31 interface languages) | To remember the interface language | Saved in your browser's `localStorage` for `youtube.com` (key `msx.lang.v1`) |
 | Search mode (plain text or RegEx) | To remember whether RegEx search is switched on | Saved in your browser's `localStorage` for `youtube.com` (key `msx.regex.v1`) |
 | Rating prompt counter (number of completed actions, and whether the one-time rating request was shown) | To show the "Rate" request only once, after a few successful actions | Saved in your browser's `localStorage` for `youtube.com` (key `msx.rate.v1`) |
+| Position of the Multiselect button on the page (two numbers: distance from the left and top edges) | To keep the button where you dragged it | Saved in your browser's `localStorage` for `youtube.com` (key `msx.launcherPos.v1`) |
 
 Versions before 1.3.3 also had an extension clipboard (key `msx.clipboard.v1`). That feature was removed in 1.3.3, and any clipboard data left in your browser is deleted automatically.
 
@@ -42,7 +43,7 @@ This extension is not affiliated with, endorsed by or sponsored by YouTube or Go
 
 ## Gizlilik politikası
 
-**Yürürlük tarihi:** 2026-12-08 · **Geliştirici:** Mustafa Çiçek
+**Yürürlük tarihi:** 2026-12-13 · **Geliştirici:** Mustafa Çiçek
 
 YouTube™ için Playlist Çoklu Seçim ("eklenti"), YouTube oynatma listelerinde birden fazla videoyu seçip kopyalamanızı, taşımanızı, kaldırmanızı ya da sıralamanızı sağlayan bir Chrome eklentisidir. Kısaca: **geliştiriciye hiçbir veri gelmez.**
 
@@ -57,6 +58,7 @@ YouTube™ için Playlist Çoklu Seçim ("eklenti"), YouTube oynatma listelerind
 - **Dil seçiminiz** (31 arayüz dilinden biri): `youtube.com` localStorage'ında (`msx.lang.v1`) tutulur.
 - **Arama modu** (düz metin ya da RegEx): RegEx aramasının açık olup olmadığını hatırlamak için. `youtube.com` localStorage'ında (`msx.regex.v1`) tutulur.
 - **Değerlendirme isteği sayacı** (tamamlanan işlem sayısı ve tek seferlik değerlendirme isteğinin gösterilip gösterilmediği): "Değerlendir" isteğini birkaç başarılı işlemden sonra yalnızca bir kez göstermek için. `youtube.com` localStorage'ında (`msx.rate.v1`) tutulur.
+- **Çoklu seçim düğmesinin konumu** (iki sayı: sol ve üst kenara uzaklık): düğmeyi sürüklediğiniz yerde tutmak için. `youtube.com` localStorage'ında (`msx.launcherPos.v1`) tutulur.
 
 1.3.3'ten önceki sürümlerde bir eklenti panosu da vardı (`msx.clipboard.v1`). Bu özellik 1.3.3'te kaldırıldı; tarayıcınızda kalan pano verisi otomatik olarak silinir.
 

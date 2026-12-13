@@ -277,11 +277,27 @@
    * Canlı doğrulama (2026-09-24, 2 liste): 19/19 başlıksız video 404/403; başlıklı gizliler 200 (bölge kısıtlı).
    * onProgress(aşama, a, b): 'scan' (taranan) | 'check' (kontrol edilen, toplam)
    */
+  // YouTube bazı listelerde gizli video olduğu hâlde "Kullanılamayan videoları göster" menüsünü sunmuyor
+  // (canlı: Daha Sonra İzle, 2026-12-13; /next panelinde "Kullanılamayan videolar gizlendi" var, menü yok).
+  // O zaman aynı /browse isteği YouTube'un bu komutta kullandığı genel params ile bir kez denenir
+  // (canlı: WL'de 413 → 414 satır, gizli satır "[Silinmiş video]", setVideoId mevcut, oEmbed 404).
+  // Yanıt beklenmedikse "gizli video yok" sonucuna düşülür; hiçbir şey kaldırılmaz.
+  const SHOW_UNAVAILABLE_FALLBACK = 'wgYCCAA%3D';
+  const NO_HIDDEN = () => ({ noHidden: true, hiddenTotal: 0, dead: [], restricted: 0, unknown: 0 });
+
   api.findDeadVideos = async function (playlistId, availableVideoIds, onProgress) {
     const r0 = await api.post('browse', { browseId: 'VL' + playlistId });
-    const params = core.findShowUnavailableParams(r0, playlistId);
-    if (!params) return { noHidden: true, hiddenTotal: 0, dead: [], restricted: 0, unknown: 0 };
-    const r = await api.post('browse', { browseId: 'VL' + playlistId, params });
+    let params = core.findShowUnavailableParams(r0, playlistId);
+    const viaFallback = !params;
+    if (viaFallback) params = SHOW_UNAVAILABLE_FALLBACK;
+    let r;
+    try {
+      r = await api.post('browse', { browseId: 'VL' + playlistId, params });
+    } catch (e) {
+      if (viaFallback) return NO_HIDDEN();
+      throw e;
+    }
+    if (!r || !r.contents) return NO_HIDDEN();
     const rows = [];
     const tokens = [];
     core.collectPlaylistRows(r.contents, rows, tokens);
@@ -297,7 +313,20 @@
       await sleep(120);
     }
     const avail = new Set(availableVideoIds);
+    // Yedek params ile gelen yanıt bu listenin görünür videolarını içermiyorsa (beklenmedik yanıt) güvenilmez.
+    if (viaFallback && !core.coversMost(rows.map((x) => x.videoId), avail, 0.9)) return NO_HIDDEN();
     const hidden = rows.filter((x) => !avail.has(x.videoId));
+    if (!hidden.length) return NO_HIDDEN();
+    // Gizli satırın yeri = önündeki GÖRÜNEN video sayısı. YouTube sayfası ve panel gizli satırları atlayarak
+    // numaralandırdığı için kullanıcıya "N. ile N+1. video arasında" diye bu numaralarla gösterilir
+    // (gizli satırın kendi sıra numarası, sayfadaki numaralarla uyuşmadığından yanıltıcıdır).
+    const titleOf = (x) => (x.format === 'pvr' ? core.textOf(x.raw && x.raw.title) : core.lockupTitle(x.raw)).trim();
+    const beforeOf = new Map();
+    let visibleRows = 0;
+    for (const x of rows) {
+      if (avail.has(x.videoId)) visibleRows++;
+      else if (!beforeOf.has(x.videoId)) beforeOf.set(x.videoId, visibleRows);
+    }
     const candidates = hidden.filter((x) => x.deadSignal);
     const ids = Array.from(new Set(candidates.map((x) => x.videoId)));
     const status = new Map();
@@ -311,10 +340,12 @@
     for (const x of candidates) {
       const kind = core.classifyOembed(status.get(x.videoId));
       if (kind === 'deleted' || kind === 'private') {
-        dead.push({ videoId: x.videoId, index: x.index, kind, removeAction: core.removeActionForRow(x, playlistId) });
+        dead.push({ videoId: x.videoId, index: x.index, kind, before: beforeOf.get(x.videoId) ?? null, removeAction: core.removeActionForRow(x, playlistId) });
       } else unknown++;
     }
-    return { noHidden: false, hiddenTotal: hidden.length, dead, restricted: hidden.length - candidates.length, unknown };
+    const restrictedList = hidden.filter((x) => !x.deadSignal)
+      .map((x) => ({ videoId: x.videoId, index: x.index, title: titleOf(x), before: beforeOf.get(x.videoId) ?? null }));
+    return { noHidden: false, hiddenTotal: hidden.length, visibleRows, dead, restricted: hidden.length - candidates.length, restrictedList, unknown };
   };
 
   /**
